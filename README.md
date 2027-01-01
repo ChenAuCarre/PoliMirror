@@ -23,10 +23,10 @@ Two people might agree that taxes should fund public transport and disagree abou
 >
 > **You** — I used to finish work at eleven. The last bus left at ten forty. A free ticket wouldn’t have saved me a penny on the taxi home.
 
-[Read the full sample conversation](docs/example-conversation.md) to see how a clarification and a revised answer shape the explanation. The sample shows an illustrative result. If either axis lacks enough evidence, PoliMirror will explain what remains unclear and leave the compass unmarked.
+[Read the full sample conversation](docs/example-conversation.md) to see how the chatbot explains its estimate. If the answers leave either axis unclear, the compass stays unmarked.
 
 ## Documentation
 
-- [Chatbot architecture](docs/chatbot-architecture.md) explains how the chatbot interprets replies, chooses follow-ups and builds a profile.
-- [Project architecture](docs/architecture.md) covers the planned application, technology stack and HTTP interface.
-- The [question bank](docs/question-bank-review.md) pairs six BSA and WVS survey items with conversational prompts and follow-ups.
+- [How the chatbot works](docs/chatbot-architecture.md)
+- [Project architecture and technology stack](docs/architecture.md)
+- [Question bank and survey sources](docs/question-bank-review.md)

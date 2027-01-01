@@ -27,6 +27,8 @@ flowchart TD
     Partial --> Explain
 ```
 
+If DeepSeek fails to interpret a reply or phrase a follow-up, the chatbot pauses and shows an error such as “I couldn’t process your message. Please select **Retry** to try again.” The user can [retry the failed step](architecture.md#deepseek-integration) without retyping their reply.
+
 ## What the chatbot listens for
 
 An **intent** describes what the user wants to do. A **stance** describes their position on a specific policy. A **reason** explains why they hold it. Someone asking whether taxes would rise has expressed an intent to clarify, with no position on taxation.
@@ -52,8 +54,6 @@ In the [sample conversation](example-conversation.md), the user gives two priori
 DeepSeek identifies two preferences. The dialogue manager checks them against the user's words. Neither tells us who should pay, so the scoring engine leaves taxation open.
 
 The question ranker first tries to clarify a preference. Here DeepSeek phrases the follow-up as “Why night buses in particular?” The user explains that the last bus left before their shift ended. Now the chatbot can ask about funding without confusing a concern about access with a view on taxes.
-
-The unscored fare opener has no stored follow-up. If DeepSeek understands the answer but fails to phrase the night-bus question, the chatbot uses the [generic fallback](architecture.md#deepseek-integration) and asks “What led you to that choice?”
 
 Once the reasoning is clear, the ranker favors topics that have received less attention. It avoids skipped and answered questions. It can select a stored prompt from the [question bank](question-bank-review.md) or ask DeepSeek to phrase a follow-up for a specific purpose. This requires no model training.
 

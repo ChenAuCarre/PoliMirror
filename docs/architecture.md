@@ -34,15 +34,14 @@ The browser sends JSON and uses a session cookie to keep track of the conversati
 | Request | What happens |
 | --- | --- |
 | `POST /api/sessions` | Start a session and return the welcome and opening question as separate messages. |
-| `POST /api/turns` | Accept a reply and return the next message or final profile. |
+| `POST /api/turns` | Accept a reply and return the next message, the final profile or an error if inference fails. |
 | `DELETE /api/sessions/current` | Clear the conversation. |
 
 ## DeepSeek integration
 
 The inference module uses [`deepseek-flash`](https://api-docs.deepseek.com/quick_start/pricing/) with [thinking disabled](https://api-docs.deepseek.com/guides/thinking_mode) and [JSON output](https://api-docs.deepseek.com/guides/json_mode). One request interprets the reply. A second request is needed only for a personalized follow-up.
 
-- If interpretation fails, keep the current question and offer a retry.
-- If phrasing fails, use the stored follow-up for that question. If none exists, ask “What led you to that choice?” Neither fallback requires another API request.
+If either request fails, return an error and preserve the pending turn. The browser displays the error and waits for the user to select **Retry**. Retry only the failed step. If interpretation succeeded, reuse it without scoring the reply again.
 
 Keep `DEEPSEEK_API_KEY` on the server. Before collecting real replies, review DeepSeek’s retention terms and tell users what is sent. Send only relevant context and keep replies and profiles out of logs.
 
@@ -50,7 +49,7 @@ Keep `DEEPSEEK_API_KEY` on the server. Before collecting real replies, review De
 
 - Replay the [sample conversation](example-conversation.md). Check that asking about taxes adds no stance, a correction updates the earlier answer and the final answer counts before the chatbot honors the request to finish.
 - Verify that repeated answers add no weight.
-- Simulate a phrasing failure after successful interpretation. Check that a bank question uses its stored follow-up and the unscored fare opener uses the generic question. Neither case should trigger a third request.
+- Simulate interpretation and phrasing failures separately. Verify that the error appears and no substitute question or automatic retry follows. Select **Retry** and check that only the failed step runs again and the reply counts once.
 - Check the marker in all four quadrants. For coordinates from −1 to +1, use `cx = 370 × economic` and `cy = −370 × social` inside the SVG’s centered group.
 
 Test each [profile outcome](chatbot-architecture.md#how-the-chatbot-explains-the-result) with the corresponding evidence and stopping condition.

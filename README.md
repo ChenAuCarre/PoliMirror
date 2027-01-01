@@ -2,7 +2,7 @@
 
 *Discover where you stand.*
 
-PoliMirror is a web chatbot that asks you open-ended political questions and maps your views on the Political Compass.
+PoliMirror is a web chatbot in development. It asks open-ended political questions and uses follow-ups to understand the reasons behind your answers.
 
 ## The Political Compass
 
@@ -15,16 +15,18 @@ Two people might agree that taxes should fund public transport and disagree abou
 - **Economic left to right** — How much should society rely on public ownership and redistribution, and how much on private enterprise and markets?
 - **Libertarian to authoritarian** — How much freedom should individuals have to make their own choices, and when should authorities be able to restrict them?
 
-## A conversation with PoliMirror
+## Sample conversation
 
-> **PoliMirror** — Should public transport be free for everyone?
+> **You** — I’d make rides free for people who can’t afford them and put the rest toward night buses.
 >
-> **You** — I’d like it to be free for people who can’t afford it.
+> **Polymera** — Why night buses in particular?
 >
-> **PoliMirror** — What makes you draw the line there?
->
-> **You** — I’d rather spend the rest of the money on more frequent buses. A free ticket doesn’t help if the last bus leaves before your shift ends.
->
-> **PoliMirror** — Would you apply the same principle to other public services, like childcare?
+> **You** — I used to finish work at eleven. The last bus left at ten forty. A free ticket wouldn’t have saved me a penny on the taxi home.
 
-You can answer in your own words, ask for clarification or change your mind. At the end of the conversation, PoliMirror maps your views on the Political Compass and explains how your answers shaped your political profile.
+[Read the full sample conversation](docs/example-conversation.md) to see how the chatbot explains its estimate. The chatbot labels an estimate provisional when evidence is limited. If either axis has no evidence, the chatbot gives a partial profile without plotting a point.
+
+## Documentation
+
+- [How the chatbot works](docs/chatbot-architecture.md)
+- [Project architecture and technology stack](docs/architecture.md)
+- [Question bank and survey sources](docs/question-bank-review.md)

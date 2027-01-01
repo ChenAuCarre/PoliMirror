@@ -1,6 +1,6 @@
 **Polymera** — Hi, I’m Polymera! 👋 Let’s explore where you stand politically. I’ll ask you about a few everyday issues. There are no right or wrong answers, and I’m just as interested in your reasons as I am in your answers.
 
-You can ask for clarification, skip a question or change your mind at any time. At the end, I’ll show you where you land on the Political Compass and explain how your answers shaped your profile.
+You can ask for clarification, skip a question or change your mind at any time. At the end, I’ll explain what your answers suggest. If you share views on both economic and social issues, I’ll show you where I’d place you on the Political Compass and how much I have to go on.
 
 **Polymera** — Let’s start with something familiar. Should public transport be free for everyone?
 
@@ -42,14 +42,14 @@ You can ask for clarification, skip a question or change your mind at any time. 
 
 **Polymera** — What, if anything, would change your mind about letting the meeting go ahead?
 
-**You** — A credible threat to hurt someone. Even then, I’d try to make the meeting safe first. I’d only cancel if that couldn’t be done.
+**You** — A credible threat to hurt someone. Even then, I’d try to make the meeting safe first. I’d only cancel if that couldn’t be done. Let’s stop here. Where would you place me?
 
-**Polymera** — I’d place you in the **libertarian left** quadrant. You’re a little left of center on economics and lean more clearly toward the libertarian side on social questions.
+**Polymera** — I’d place you in the **libertarian left** quadrant. That placement is **provisional** because we’ve only explored your economic views through public transport. You’re a little left of center on economics and lean more clearly toward the libertarian side on social questions.
 
-<img src="./assets/example-compass.svg" width="460" alt="Estimated position in the lower-left quadrant, slightly left of the economic center and farther down toward libertarian.">
+<img src="./assets/example-compass.svg" width="460" alt="Provisional position in the lower-left quadrant, slightly left of the economic center and farther down toward libertarian.">
 
-You’d have higher earners contribute a larger share of their income so people can afford to ride and late shifts still have a bus home. That willingness to share costs according to ability to pay is what moved your estimate left. You’d also keep some fares and let private operators compete, which puts you closer to the center on how the service should run.
+You’d have higher earners contribute a larger share of their income so people can afford to ride and late shifts still have a bus home. That willingness to share costs according to ability to pay is what moved your estimate left. You’d also keep some fares and let private operators compete. That tells me how you’d choose a bus operator, but I still don’t know who you’d want to own the buses.
 
 You’d protect the right of a group you disagree with to hold a meeting. You’d also require police to justify whose journeys they need to see. Both answers point toward limits on government power. Your emergency exception matters here. You’d let police act before a judge signs off if waiting puts someone in danger, while still requiring review afterward.
 
-I have a clearer sense of your views on personal freedom because you drew similar boundaries in two different situations. We only talked about public transport when discussing the economy. I’d be less sure where you stand on the economy as a whole without hearing how you’d handle other services, such as housing or childcare.
+I have a clearer sense of your views on personal freedom because you drew similar boundaries in two different situations. Your views on housing or childcare could shift where I’d place you on the economic axis.

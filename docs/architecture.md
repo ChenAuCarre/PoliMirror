@@ -4,30 +4,15 @@ This design describes the planned first release. See the [sample conversation](e
 
 ## High-level architecture
 
-The browser talks to a single FastAPI application. DeepSeek Flash interprets replies through a dedicated inference module. Python code manages the dialogue, chooses questions and calculates the political profile.
-
 ```mermaid
 flowchart TB
-    UI["Browser · Chat and compass"]
-    subgraph Backend["PoliMirror · FastAPI application"]
-        HTTP["Session and turn endpoints"]
-        DM["Dialogue manager"]
-        State[("Session memory")]
-        Rank["Question ranker"]
-        Score["Scoring engine"]
-        NLP["Inference module"]
-        Bank["Question bank"]
-        Rules["Scoring rubric"]
-        HTTP <--> DM
-        DM <--> State
-        DM <--> Rank
-        DM <--> Score
-        DM <--> NLP
-        Bank --> Rank
-        Rules --> Score
+    subgraph FastAPI
+        Dialogue["Dialogue manager"] <--> Rank["Question ranker"]
+        Dialogue <--> Score["Scoring engine"]
+        Dialogue <--> Inference
     end
-    UI <-->|HTTPS and JSON| HTTP
-    NLP <-->|Selected context and interpretation| Model["DeepSeek Flash"]
+    Browser <--> Dialogue
+    Inference <--> Model["DeepSeek Flash"]
 ```
 
 The backend loads the versioned question bank and scoring rubric at startup. Conversation history stays in session memory.
@@ -47,7 +32,7 @@ The backend loads the versioned question bank and scoring rubric at startup. Con
 
 ## Inference module
 
-The dialogue manager calls `interpret(question, reply, context)`. The module owns the prompt, API credentials, request settings and response validation. Tests can supply fixed interpretations through the same function signature.
+The inference module sends DeepSeek the current question, the user’s reply and any earlier messages needed to understand it. DeepSeek returns the user’s intent and any positions, reasons or conditions they expressed. The module handles the prompt, credentials and response validation.
 
 Each turn uses one [DeepSeek Flash](https://api-docs.deepseek.com/quick_start/pricing/) request with [thinking disabled](https://api-docs.deepseek.com/guides/thinking_mode) and [JSON output](https://api-docs.deepseek.com/guides/json_mode).
 

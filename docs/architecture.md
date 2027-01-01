@@ -1,6 +1,8 @@
 # Polymera architecture proposal
 
-**Draft for review.** The proposed direction combines provider-independent language model inference with application-controlled dialogue and scoring. The provider, [survey sources](survey-review.md), scoring rules and stopping criteria remain open. The [sample conversation](example-conversation.md) illustrates the experience.
+**Agreed for the first version.** Polymera uses a provider-independent inference API to interpret replies and classify political stances. The application controls dialogue and scoring. The first version includes no model training or fine-tuning.
+
+We still need to choose the provider, [survey sources](survey-review.md), scoring rules and stopping criteria. The [sample conversation](example-conversation.md) illustrates the experience.
 
 ## What happens on each turn?
 
@@ -23,11 +25,11 @@ The application owns the interpretation format. A provider adapter translates re
 
 Keep model names, credentials and provider-specific options inside the adapter. Reject malformed output or unknown evidence references without changing the profile. On an outage, preserve the current question and offer a retry. The model may phrase a follow-up or summarize evidence, but only the application selects the question objective and calculates coordinates.
 
-### When would a separate classifier help?
+### Evaluating stance classification
 
-Start with inference alone. A classifier that only predicts support or opposition would still leave the system to identify the policy, interpret exceptions and resolve corrections. Training it now would duplicate part of the inference call without demonstrating a benefit.
+The same inference request identifies the policy, the user's stance and any conditions or corrections. A separate stance classifier would duplicate part of that work while leaving the rest of the request in place.
 
-Before considering training, evaluate the API on independently annotated, consented replies. Hold out entire conversations and topics. Track stance macro F1, false stance assignments on questions, missed conditions, correction errors, latency and cost per completed conversation. Compare providers on the same examples. Revisit a smaller model only if a measured problem justifies it and suitable labeled data exists. For a cost or latency improvement, demonstrate that it can actually replace calls.
+Compare candidate providers on the same independently annotated replies from consenting participants. Reserve entire conversations and topics for evaluation. Track stance macro F1, false stance assignments on questions, missed conditions, correction errors, latency and cost per completed conversation.
 
 ## How questions adapt
 

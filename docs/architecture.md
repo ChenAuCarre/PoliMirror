@@ -1,57 +1,180 @@
-# PoliMirror architecture proposal
+# PoliMirror architecture
 
-**Agreed for the first version.** PoliMirror uses a provider-independent inference API to interpret replies and classify political stances. The application controls dialogue and scoring. The first version includes no model training or fine-tuning.
+PoliMirror is a web chatbot that asks open-ended questions, adapts to the user's reasoning and explains an estimated position on a two-dimensional political compass.
 
-We still need to choose the provider, [survey sources](survey-review.md), scoring rules and stopping criteria. The [sample conversation](example-conversation.md) illustrates the experience.
+This document describes the **proposed first release**. The repository currently contains the [sample conversation](example-conversation.md) and [compass artwork](../assets/political-compass.svg). The application and HTTP endpoints below are planned.
 
-## What happens on each turn?
+## High-level architecture
 
-1. The web client displays the fixed welcome and the opening question as two messages. It sends each reply to a single Python backend.
-2. The dialogue manager passes the question, reply and relevant prior turns to the interpreter. One inference request can identify the conversational intent and extract any policy stances, reasons and conditions together.
-3. The backend validates the response. Each stance needs a specific policy target and a supporting passage from the user's own words. An exact quotation helps reviewers trace a claim, but its meaning still needs evaluation. If the interpretation is unclear, ask a neutral follow-up.
-4. The session keeps the active evidence and which turns it came from. A correction updates the affected claim and preserves unrelated answers. Clarifications and skips contribute no evidence. Repetition adds no weight.
-5. The dialogue manager chooses whether to clarify, ask about another topic or finish. The scoring module recomputes each axis from active evidence using a versioned rubric. The same evidence and rubric must produce the same result.
-6. The client plots the result on the existing SVG and displays an explanation tied to the supporting answers. Economic left is on the left and libertarian is at the bottom. If evidence is insufficient, explain what is missing and omit the point.
+The browser talks to one Python application. The backend owns the conversation, selects the next question and computes the result. A replaceable inference adapter is the only module that communicates with an external language model.
 
-## What the inference API does
+```mermaid
+flowchart TB
+    UI["Browser · Chat and compass"]
+    subgraph Backend["PoliMirror · FastAPI application"]
+        HTTP["Session and turn endpoints"]
+        DM["Dialogue manager"]
+        State[("Session memory")]
+        Rank["Question ranker"]
+        Score["Scoring engine"]
+        NLP["Inference adapter"]
+        Bank["Question bank"]
+        Rules["Scoring rubric"]
+        HTTP <--> DM
+        DM <--> State
+        DM <--> Rank
+        DM <--> Score
+        DM <--> NLP
+        Bank --> Rank
+        Rules --> Score
+    end
+    UI <-->|HTTPS and JSON| HTTP
+    NLP <-->|Selected context and interpretation| Model["External LLM provider"]
+```
 
-The application owns the interpretation format. A provider adapter translates requests and responses. A candidate model must handle multiple claims in a turn, including a clarification alongside an answer. Suggested stance labels are support, oppose, conditional and unclear. A turn can contain zero stances.
+The arrows show data exchange. The question bank and rubric are versioned files loaded at startup. They contain no conversation history.
 
-| User contribution from the sample | Expected interpretation | Next action |
+## Technology stack
+
+| Layer | Proposed technology | Role |
 | --- | --- | --- |
-| Asks whether taxes would rise | Clarification, no stance | Explain funding options and resume the topic |
-| Prioritizes night buses | Service preference, funding stance unknown | Ask why late service matters and who should pay |
-| Revises the rule for police access | Judicial approval by default, urgent access with later review | Replace the absolute rule and retain the objection to bulk access |
+| Web client | React, TypeScript, Vite, Tailwind CSS | Render messages, handle replies and display the result |
+| Visualization | Inline SVG | Add a marker to a copy of the project compass |
+| HTTP interface | Python, FastAPI, Pydantic | Validate requests, responses and model output |
+| Conversation logic | Python modules | Manage turns, rank questions and evaluate evidence |
+| Language understanding | Provider-independent inference API | Extract intent, policy stances, reasons and conditions in one request |
+| Storage | Process memory and versioned JSON files | Separate temporary sessions from reusable questions and rules |
+| Tests | pytest and a fake inference adapter | Replay turns and exercise failure paths without network calls |
+| Deployment | Docker, Uvicorn | Serve the built frontend and backend from one origin with a single worker |
 
-Keep model names, credentials and provider-specific options inside the adapter. Reject malformed output or unknown evidence references without changing the profile. On an outage, preserve the current question and offer a retry. The model may phrase a follow-up or summarize evidence, but only the application selects the question objective and calculates coordinates.
+## Runtime modules
 
-### Evaluating stance classification
+| Module | Input | Output and responsibility |
+| --- | --- | --- |
+| Dialogue manager | Session and incoming message | Coordinates interpretation, evidence updates and the next action. Commits one completed turn at a time. |
+| Inference adapter | Current question, reply and relevant earlier turns | Returns a provider-neutral interpretation. Isolates credentials, prompts, model names and response parsing. |
+| Session store | Session identifier and turn identifier | Holds the current question, turns, active evidence, skipped questions, file versions and prior responses for retries. |
+| Question ranker | Active evidence, unanswered topics and question history | Returns a question ID and the reason for selecting it. |
+| Scoring engine | Active evidence and rubric version | Returns an assessment for each axis, supporting evidence IDs and unresolved gaps. |
+| Profile builder | Assessment and referenced evidence | Produces a plain-language explanation that preserves exceptions and uncertainty. Only the scoring engine sets coordinates. |
 
-The same inference request identifies the policy, the user's stance and any conditions or corrections. A separate stance classifier would duplicate part of that work while leaving the rest of the request in place.
+## Conversation lifecycle
 
-Compare candidate providers on the same independently annotated replies from consenting participants. Reserve entire conversations and topics for evaluation. Track stance macro F1, false stance assignments on questions, missed conditions, correction errors, latency and cost per completed conversation.
+Starting a session returns two separate messages in order, the fixed welcome and the opening question. The user can then answer, ask for clarification, skip, revise an earlier answer or finish.
 
-## How questions adapt
+```mermaid
+sequenceDiagram
+    participant UI as Browser
+    participant DM as Dialogue manager
+    participant AI as Inference adapter
+    participant S as Scoring engine
+    participant Q as Question ranker
+    UI->>DM: Start session
+    DM->>Q: Select opening question
+    Q-->>DM: Question
+    DM-->>UI: Welcome and opening question
+    loop Each new reply
+        UI->>DM: Submit turn
+        DM->>AI: Interpret reply in context
+        AI-->>DM: Intents and candidate claims
+        alt Clarification only
+            DM-->>UI: Explain and resume current question
+        else Valid answer, revision, skip or finish
+            DM->>DM: Apply changes to active evidence
+            DM->>S: Assess both axes
+            S-->>DM: Evidence, gaps and available scores
+            alt Continue
+                DM->>Q: Select next question using gaps
+                Q-->>DM: Follow-up or new topic
+                DM-->>UI: Next question
+            else Finish
+                DM-->>UI: Profile or explanation of missing evidence
+            end
+        end
+    end
+```
 
-Use a curated bank of topics with source references, question wording, intended concepts and follow-up options. First resolve ambiguities that would change the interpretation. Otherwise rank relevant questions by the new information they could provide, favoring underexplored concepts and avoiding repetition. Respect skips and a request to finish.
+A reply can contain both a question and a position. In that case the manager answers the question and processes only the explicit position as evidence. A skip excludes the question from future selection. An explicit finish request ends questioning even when evidence is sparse.
 
-For example, someone who opposes free fares because riders should pay might be asked about affordability. Someone who wants to fund night buses could be asked about service gaps. Neither initial answer settles how the user views taxation.
+## HTTP interface
 
-Compare this strategy with a fixed question order using the same bank. Measure how many questions each takes to cover the same concepts and how often participants correct the resulting summary. Define adequate coverage before running the comparison. Coverage and classification accuracy are separate measures.
+The proposed endpoints use JSON. The backend binds each conversation to an opaque, expiring session cookie. Only one turn may be in flight per session.
 
-## Proposed implementation
+| Method and path | Request | Successful response |
+| --- | --- | --- |
+| `POST /api/sessions` | Empty body | Sets the session cookie and returns the two opening messages |
+| `POST /api/turns` | Client-generated `turn_id` and `text` | Returns ordered messages, session status and an optional profile |
+| `DELETE /api/sessions/current` | Current session cookie | Clears the conversation and expires the cookie |
 
-| Area | Starting choice |
+For example, the first user reply in the [sample conversation](example-conversation.md) produces a clarification. The browser receives no score.
+
+```json
+{
+  "turn_id": "turn-01",
+  "text": "Would that mean higher taxes?"
+}
+```
+
+```json
+{
+  "status": "active",
+  "messages": [
+    {
+      "role": "assistant",
+      "text": "It could, depending on how the city replaces the money from fares. Suppose the city has a fixed amount of extra money this year. How would you spend it?"
+    }
+  ],
+  "profile": null
+}
+```
+
+A completed session returns `status: "complete"` with a profile containing an explanation and either a position or a list of missing evidence. The client never supplies scores or prior evidence.
+
+## Evidence and question selection
+
+Each question record describes its ID, wording, topic, intended concept, source reference and permitted follow-ups. A separate rubric maps supported concepts to an axis and defines how to combine evidence. The [survey review](survey-review.md) explains why some topics have only a partial match to published survey items.
+
+Each interpreted claim records a policy target, stance, supporting turn and passage, plus any reason, condition or earlier claim it revises. The backend checks that cited passages occur in the user's messages and that referenced claims belong to the session. A valid quotation alone cannot guarantee a correct interpretation.
+
+| Situation from the sample | Evidence update | Dialogue action |
+| --- | --- | --- |
+| The user asks whether taxes would rise | None | Explain the funding trade-off and return to the topic |
+| The user wants more night buses | Record a service preference. Funding remains unknown. | Ask why late service matters, then who should pay |
+| The user permits emergency access to travel records | Qualify the prior approval rule. Preserve the separate objection to bulk access. | Clarify when the exception applies |
+
+The ranker first considers questions that resolve ambiguity in an existing claim. Otherwise it favors questions that address gaps across the two axes while remaining relevant to the conversation. It excludes skipped and already resolved questions. If no useful candidate remains, the manager finishes with the available evidence.
+
+## Scoring and visualization
+
+Every assessment uses the active claims and a pinned rubric version. Repeated claims contribute once. Corrections replace or qualify earlier evidence before recalculation. A missing position remains unknown. Opposing views may coexist and should appear in the explanation.
+
+When both axes have enough support, the backend returns normalized display coordinates from −1 to +1. This is a rendering convention. The scoring rubric and evidence thresholds remain open.
+
+| Coordinate | −1 | +1 | Local SVG position |
+| --- | --- | --- | --- |
+| Economic | Left | Right | `cx = 370 × economic` |
+| Social | Libertarian | Authoritarian | `cy = −370 × social` |
+
+The [base SVG](../assets/political-compass.svg) centers its plotting group at `(400, 432)`. Place the marker inside that group. The vertical sign flips because SVG coordinates increase downward. If either axis is unresolved, omit the marker and explain what remains unclear.
+
+## Deployment and failure handling
+
+The proposed demo runs one application container. Vite builds static assets during the image build. FastAPI serves those assets and the JSON endpoints. Only the backend receives the inference credential. A second worker or replica would require shared session storage to keep conversations consistent.
+
+| Event | Expected behavior |
 | --- | --- |
-| Web client | React, TypeScript, Vite and the existing SVG |
-| Backend | FastAPI with Pydantic validation and Python modules for dialogue, question selection and scoring |
-| State | Expiring in-memory sessions for a single-process demo. Restarting the process clears them |
-| Review and testing | Versioned JSON question bank and rubric, pytest for turn handling and scoring |
+| A request is retried | Return the stored response for the same turn ID and text. Reject reuse with different text. |
+| Model output is malformed or references unknown evidence | Discard the proposed changes, preserve the current question and offer a retry. |
+| The provider times out | Leave the turn uncommitted. The client can retry with the same ID. |
+| The session expires or the process restarts | Explain that the conversation has expired and offer a fresh session. |
 
-Before sending real replies to a provider, review retention and data-use terms, disclose external processing and minimize the context sent. Keep raw replies out of logs. Any evaluation dataset requires separate consent and a retention plan.
+Disclose external processing before the first reply. Send only the context needed to interpret the turn. Keep message text and political profiles out of logs. Clear session data on deletion or expiry. Provider retention requires separate review.
 
-## Decisions for review
+## Verification
 
-- Which survey concepts transfer to the intended audience? See the [preliminary source review](survey-review.md).
-- What evidence supports each scoring rule, and when should PoliMirror leave an axis unresolved?
-- Which provider meets the interpretation, privacy, latency and cost requirements in a pilot?
+- Replay the sample with fixed interpretations. Verify message order, clarification, correction and evidence references.
+- Check that repeated claims leave scores unchanged and insufficient evidence produces no marker.
+- Test all four quadrants, the origin and axis endpoints against the SVG coordinate mapping.
+- Exercise duplicate submissions, invalid model output, timeouts and expired sessions.
+
+See [architecture decisions and open questions](architecture-decisions.md) for the inference choice and evaluation plan.

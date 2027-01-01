@@ -51,7 +51,9 @@ In the [sample conversation](example-conversation.md), the user gives two priori
 
 DeepSeek identifies two preferences. The dialogue manager checks them against the user's words. Neither tells us who should pay, so the scoring engine leaves taxation open.
 
-The question ranker first tries to clarify a preference. Here it selects “Why night buses in particular?” The user explains that the last bus left before their shift ended. Now the chatbot can ask about funding without confusing a concern about access with a view on taxes.
+The question ranker first tries to clarify a preference. Here DeepSeek phrases the follow-up as “Why night buses in particular?” The user explains that the last bus left before their shift ended. Now the chatbot can ask about funding without confusing a concern about access with a view on taxes.
+
+The unscored fare opener has no stored follow-up. If DeepSeek understands the answer but fails to phrase the night-bus question, the chatbot uses the [generic fallback](architecture.md#deepseek-integration) and asks “What led you to that choice?”
 
 Once the reasoning is clear, the ranker favors topics that have received less attention. It avoids skipped and answered questions. It can select a stored prompt from the [question bank](question-bank-review.md) or ask DeepSeek to phrase a follow-up for a specific purpose. This requires no model training.
 

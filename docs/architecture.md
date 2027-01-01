@@ -15,7 +15,7 @@ flowchart TB
     Inference <--> Model["DeepSeek Flash"]
 ```
 
-The demo runs as one Python application. It reads the [question bank](question-bank-review.md) from JSON and keeps each conversation in memory until it ends, expires or the server restarts.
+The demo runs as one Python application. It reads the [question bank](../data/question-bank.json) using the [documented fields](question-bank-review.md#reading-an-entry) and keeps each conversation in memory until it ends, expires or the server restarts.
 
 ## Technology stack
 

@@ -55,7 +55,7 @@ DeepSeek identifies two preferences. The dialogue manager checks them against th
 
 The question ranker first tries to clarify a preference. Here DeepSeek phrases the follow-up as “Why night buses in particular?” The user explains that the last bus left before their shift ended. Now the chatbot can ask about funding without confusing a concern about access with a view on taxes.
 
-Once the reasoning is clear, the ranker favors topics that have received less attention. It avoids skipped and answered questions. It can select a stored prompt from the [question bank](question-bank-review.md) or ask DeepSeek to phrase a follow-up for a specific purpose. This requires no model training.
+Once the reasoning is clear, the ranker favors topics that have received less attention. It avoids skipped and answered questions. It can select a stored prompt from the [question bank](question-bank-review.md) or ask DeepSeek to phrase a follow-up for a specific purpose. Each stored follow-up describes when it applies and which distinction to preserve. The bank groups questions by axis and topic so the ranker can explore a different context. This requires no model training.
 
 ## How the chatbot explains the result
 

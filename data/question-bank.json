@@ -1,0 +1,507 @@
+{
+  "scales": {
+    "tax_share": {
+      "options": {
+        "1": "Much higher share",
+        "2": "Higher share",
+        "3": "Equal share",
+        "4": "Lower share",
+        "5": "Much lower share"
+      },
+      "nonresponse": {
+        "8": "Unable to choose"
+      }
+    },
+    "ownership": {
+      "range": [
+        1,
+        10
+      ],
+      "anchors": {
+        "1": "More private ownership",
+        "10": "More government ownership"
+      },
+      "nonresponse": {
+        "-1": "Unknown",
+        "-2": "Unanswered or refused",
+        "-3": "Filtered out",
+        "-5": "Otherwise missing or inapplicable"
+      }
+    },
+    "responsibility": {
+      "range": [
+        1,
+        10
+      ],
+      "anchors": {
+        "1": "Government provision for everyone",
+        "10": "Individuals providing for themselves"
+      },
+      "nonresponse": {
+        "-1": "Unknown",
+        "-2": "Unanswered or refused",
+        "-3": "Filtered out",
+        "-5": "Otherwise missing or inapplicable"
+      }
+    },
+    "agreement": {
+      "options": {
+        "1": "Strong agreement",
+        "2": "Agreement",
+        "3": "Neither agreement nor disagreement",
+        "4": "Disagreement",
+        "5": "Strong disagreement"
+      },
+      "nonresponse": {
+        "8": "Unknown",
+        "9": "Declined"
+      }
+    },
+    "incentives": {
+      "range": [
+        1,
+        10
+      ],
+      "anchors": {
+        "1": "Narrower income gaps",
+        "10": "Stronger rewards for effort"
+      },
+      "nonresponse": {
+        "-1": "Unknown",
+        "-2": "Unanswered or refused",
+        "-3": "Filtered out",
+        "-5": "Otherwise missing or inapplicable"
+      }
+    },
+    "competition": {
+      "range": [
+        1,
+        10
+      ],
+      "anchors": {
+        "1": "Beneficial competition",
+        "10": "Harmful competition"
+      },
+      "nonresponse": {
+        "-1": "Unknown",
+        "-2": "Unanswered or refused",
+        "-3": "Filtered out",
+        "-5": "Otherwise missing or inapplicable"
+      }
+    },
+    "health_funding": {
+      "options": {
+        "1": "Definitely apply",
+        "2": "Probably apply",
+        "3": "Probably reject",
+        "4": "Definitely reject"
+      },
+      "nonresponse": {
+        "8": "Unknown",
+        "9": "Declined"
+      }
+    },
+    "government_right": {
+      "options": {
+        "1": "Definitely yes",
+        "2": "Probably yes",
+        "3": "Probably no",
+        "4": "Definitely no"
+      },
+      "nonresponse": {
+        "-1": "Unknown",
+        "-2": "Unanswered or refused",
+        "-3": "Filtered out",
+        "-5": "Otherwise missing or inapplicable"
+      }
+    },
+    "permission": {
+      "options": {
+        "1": "Definitely allow",
+        "2": "Probably allow",
+        "3": "Probably prohibit",
+        "4": "Definitely prohibit"
+      },
+      "nonresponse": {
+        "8": "Unable to choose"
+      }
+    },
+    "government_system": {
+      "options": {
+        "1": "Very good",
+        "2": "Fairly good",
+        "3": "Fairly bad",
+        "4": "Very bad"
+      },
+      "nonresponse": {
+        "-1": "Unknown",
+        "-2": "Unanswered or refused",
+        "-3": "Filtered out",
+        "-5": "Otherwise missing or inapplicable"
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "E1",
+      "axis": "economic",
+      "topic": "taxation",
+      "concept": "Tax progressivity",
+      "source": {
+        "survey": "BSA 2019",
+        "item": "HiLowTax",
+        "location": "Q8a",
+        "url": "https://doc.ukdataservice.ac.uk/doc/8772/mrdoc/pdf/8772_bsa_2019_capi_documentation_combined.pdf#page=180",
+        "summary": "Compare the share of income that high and low earners should pay in taxes.",
+        "scale": "tax_share",
+        "routing": "Self-completion B and C"
+      },
+      "adaptation": {
+        "prompt": "How should the percentage of income people pay in tax change as their income rises, if at all?",
+        "follow_up": {
+          "trigger": "Higher earners should pay more, but the reply leaves the percentage unclear.",
+          "prompt": "Do you mean a larger amount, a higher percentage, or both?"
+        },
+        "interpretation_limit": "A larger payment can reflect the same tax rate. Keep a local tax preference specific to that tax."
+      }
+    },
+    {
+      "id": "E2",
+      "axis": "economic",
+      "topic": "markets",
+      "concept": "Ownership of transport assets",
+      "source": {
+        "survey": "WVS Wave 7",
+        "item": "Q107",
+        "location": "Card 9",
+        "url": "https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=8",
+        "summary": "Which form of ownership should expand across business and industry?",
+        "scale": "ownership"
+      },
+      "adaptation": {
+        "prompt": "Who should own the buses and depots in a city transport system, and why?",
+        "follow_up": {
+          "trigger": "The user names an operator without saying who should own the vehicles.",
+          "prompt": "Would you want the operator to own the vehicles too?"
+        },
+        "interpretation_limit": "Operating a route and owning the buses are separate decisions. A transport preference need not apply to other industries."
+      }
+    },
+    {
+      "id": "E3",
+      "axis": "economic",
+      "topic": "provision",
+      "concept": "Responsibility for basic needs",
+      "source": {
+        "survey": "WVS Wave 7",
+        "item": "Q108",
+        "location": "Card 9",
+        "url": "https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=8",
+        "summary": "Who should take greater responsibility for providing for people?",
+        "scale": "responsibility"
+      },
+      "adaptation": {
+        "prompt": "When someone cannot cover basic living costs, how should responsibility be shared between the individual and government?",
+        "follow_up": {
+          "trigger": "Responsibility depends on circumstances the user has not specified.",
+          "prompt": "Which circumstances would change what you expect each side to do?"
+        },
+        "interpretation_limit": "Keep conditions specific to the benefit discussed."
+      }
+    },
+    {
+      "id": "E4",
+      "axis": "economic",
+      "topic": "distribution",
+      "concept": "Income redistribution",
+      "source": {
+        "survey": "BSA 2022",
+        "item": "Redistrb",
+        "location": "LeftRight row 1",
+        "url": "https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=84",
+        "summary": "Agreement that government should shift income from better-off households to poorer ones.",
+        "scale": "agreement",
+        "routing": "All versions (1–12)"
+      },
+      "adaptation": {
+        "prompt": "What role, if any, should government play in moving income from higher earners to lower earners?",
+        "follow_up": {
+          "trigger": "The user wants less inequality but has not specified a method.",
+          "prompt": "How would you feel about using taxes on higher earners to fund payments to lower earners?"
+        },
+        "interpretation_limit": "A preference for narrower income gaps leaves the means open."
+      }
+    },
+    {
+      "id": "E5",
+      "axis": "economic",
+      "topic": "provision",
+      "concept": "Welfare spending and taxation",
+      "source": {
+        "survey": "BSA 2022",
+        "item": "MoreWelf",
+        "location": "Welfare2 row 2",
+        "url": "https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=84",
+        "summary": "Support for expanding benefits for people in poverty even at the cost of higher taxes.",
+        "scale": "agreement",
+        "routing": "All versions (1–12)"
+      },
+      "adaptation": {
+        "prompt": "If raising benefits for people on low incomes meant higher taxes, what would you want the government to do?",
+        "follow_up": {
+          "trigger": "The user supports higher benefits but proposes funding them from savings.",
+          "prompt": "How would your answer change if those savings were unavailable?"
+        },
+        "interpretation_limit": "Distinguish support for the benefit from willingness to fund it through taxes."
+      }
+    },
+    {
+      "id": "E6",
+      "axis": "economic",
+      "topic": "distribution",
+      "concept": "Income equality and incentives",
+      "source": {
+        "survey": "WVS Wave 7",
+        "item": "Q106",
+        "location": "Card 9",
+        "url": "https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=8",
+        "summary": "Preference between narrowing income gaps and strengthening incentives for individual effort.",
+        "scale": "incentives"
+      },
+      "adaptation": {
+        "prompt": "How would you balance keeping incomes closer together with rewarding extra effort?",
+        "follow_up": {
+          "trigger": "The user sees room for both but gives no example.",
+          "prompt": "What difference in pay, if any, would seem fair for taking on extra work?"
+        },
+        "interpretation_limit": "A view on pay differences alone leaves tax and transfer policy open."
+      }
+    },
+    {
+      "id": "E7",
+      "axis": "economic",
+      "topic": "markets",
+      "concept": "Market competition",
+      "source": {
+        "survey": "WVS Wave 7",
+        "item": "Q109",
+        "location": "Card 9",
+        "url": "https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=9",
+        "summary": "Judgment of whether competition is beneficial or harmful.",
+        "scale": "competition"
+      },
+      "adaptation": {
+        "prompt": "When businesses compete for customers, what effects matter most to you?",
+        "follow_up": {
+          "trigger": "The user describes an outcome without evaluating it.",
+          "prompt": "On balance, how helpful or harmful is competition in that example?"
+        },
+        "interpretation_limit": "Keep the judgment specific to the market discussed. It implies no particular ownership model."
+      }
+    },
+    {
+      "id": "E8",
+      "axis": "economic",
+      "topic": "taxation",
+      "concept": "Public health funding",
+      "source": {
+        "survey": "BSA 2022",
+        "item": "NHSstax",
+        "location": "NHSPrinciples1 row 3",
+        "url": "https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=45",
+        "summary": "Should taxation remain the primary funding source for the British National Health Service?",
+        "scale": "health_funding",
+        "routing": "Versions 5–6"
+      },
+      "adaptation": {
+        "prompt": "How should a national health service raise most of its funds?",
+        "follow_up": {
+          "trigger": "The user wants care to be free at the point of use but has not explained financing.",
+          "prompt": "What role should taxes play in paying for that care?"
+        },
+        "interpretation_limit": "Free access does not identify a funding source. Keep preferences specific to health care."
+      }
+    },
+    {
+      "id": "S1",
+      "axis": "social",
+      "topic": "privacy",
+      "concept": "Access to travel records without notice",
+      "source": {
+        "survey": "WVS Wave 7",
+        "item": "Q198",
+        "location": "Government rights",
+        "url": "https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=14",
+        "summary": "Should the national government be entitled to gather information about any resident without their knowledge?",
+        "scale": "government_right"
+      },
+      "adaptation": {
+        "prompt": "When, if ever, should authorities be able to obtain someone’s travel records without telling them?",
+        "follow_up": {
+          "trigger": "The user mentions a warrant without addressing notification.",
+          "prompt": "When should the person find out, if at all?"
+        },
+        "interpretation_limit": "A warrant leaves notification unresolved. Preserve distinctions between targeted and bulk access and any emergency exceptions."
+      }
+    },
+    {
+      "id": "S2",
+      "axis": "social",
+      "topic": "expression",
+      "concept": "Freedom of assembly",
+      "source": {
+        "survey": "BSA 2016",
+        "item": "Protest1",
+        "location": "Q2a",
+        "url": "https://doc.ukdataservice.ac.uk/doc/8252/mrdoc/pdf/8252_bsa_2016_documentation.pdf#page=148",
+        "summary": "Should people and organisations be allowed to hold public meetings protesting government action?",
+        "scale": "permission",
+        "routing": "Self-completion A and C"
+      },
+      "adaptation": {
+        "prompt": "What limits, if any, should a city place on public meetings opposing its policies?",
+        "follow_up": {
+          "trigger": "Residents object, but the grounds for cancellation are unclear.",
+          "prompt": "What would justify cancelling a meeting?"
+        },
+        "interpretation_limit": "Separate objections to a viewpoint from safety concerns."
+      }
+    },
+    {
+      "id": "S3",
+      "axis": "social",
+      "topic": "authority",
+      "concept": "Duty to obey unjust laws",
+      "source": {
+        "survey": "BSA 2022",
+        "item": "WrongLaw",
+        "location": "LibAuth row 5",
+        "url": "https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=84",
+        "summary": "Agreement with an unconditional obligation to obey even a law considered wrong.",
+        "scale": "agreement",
+        "routing": "All versions (1–12)"
+      },
+      "adaptation": {
+        "prompt": "How should someone decide whether to follow a law they believe is unjust?",
+        "follow_up": {
+          "trigger": "The user gives one example without explaining how the decision would vary.",
+          "prompt": "What would change your answer in another case?"
+        },
+        "interpretation_limit": "Fear of punishment does not imply a duty to obey."
+      }
+    },
+    {
+      "id": "S4",
+      "axis": "social",
+      "topic": "expression",
+      "concept": "Censorship on moral grounds",
+      "source": {
+        "survey": "BSA 2022",
+        "item": "Censor",
+        "location": "LibAuth row 6",
+        "url": "https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=84",
+        "summary": "Agreement that protecting public morals requires censoring films and magazines.",
+        "scale": "agreement",
+        "routing": "All versions (1–12)"
+      },
+      "adaptation": {
+        "prompt": "What limits, if any, should authorities put on films or magazines because of their moral content?",
+        "follow_up": {
+          "trigger": "The reply mentions unsuitable material without identifying the audience.",
+          "prompt": "Would the same limits apply to adults and children?"
+        },
+        "interpretation_limit": "Age restrictions and a ban for everyone have different scopes."
+      }
+    },
+    {
+      "id": "S5",
+      "axis": "social",
+      "topic": "state_power",
+      "concept": "Severity of punishment",
+      "source": {
+        "survey": "BSA 2022",
+        "item": "StifSent",
+        "location": "LibAuth row 2",
+        "url": "https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=84",
+        "summary": "Agreement that penalties for breaking the law should become harsher.",
+        "scale": "agreement",
+        "routing": "All versions (1–12)"
+      },
+      "adaptation": {
+        "prompt": "How, if at all, should sentences for breaking the law change where you live?",
+        "follow_up": {
+          "trigger": "The reply focuses on enforcement.",
+          "prompt": "For someone already convicted, how should the penalty compare with what it is today?"
+        },
+        "interpretation_limit": "Wanting more consistent enforcement says little about sentence severity."
+      }
+    },
+    {
+      "id": "S6",
+      "axis": "social",
+      "topic": "privacy",
+      "concept": "Public video surveillance",
+      "source": {
+        "survey": "WVS Wave 7",
+        "item": "Q196",
+        "location": "Government rights",
+        "url": "https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=14",
+        "summary": "Whether government should have the right to use video surveillance in public places.",
+        "scale": "government_right"
+      },
+      "adaptation": {
+        "prompt": "Where, if anywhere, should public authorities be allowed to use cameras to monitor people in public spaces?",
+        "follow_up": {
+          "trigger": "The user names a location without specifying limits on monitoring.",
+          "prompt": "What conditions, if any, should apply to filming there?"
+        },
+        "interpretation_limit": "Permission to film leaves facial recognition, retention and sharing open."
+      }
+    },
+    {
+      "id": "S7",
+      "axis": "social",
+      "topic": "authority",
+      "concept": "Obedience in education",
+      "source": {
+        "survey": "BSA 2022",
+        "item": "Obey",
+        "location": "LibAuth row 4",
+        "url": "https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=84",
+        "summary": "Agreement that schools should teach obedience to authority.",
+        "scale": "agreement",
+        "routing": "All versions (1–12)"
+      },
+      "adaptation": {
+        "prompt": "What should schools teach children about following instructions from people in authority?",
+        "follow_up": {
+          "trigger": "The user mentions respect without addressing disagreement.",
+          "prompt": "What should a student be taught to do when they disagree with an instruction?"
+        },
+        "interpretation_limit": "Courtesy toward teachers does not establish a general duty to obey."
+      }
+    },
+    {
+      "id": "S8",
+      "axis": "social",
+      "topic": "state_power",
+      "concept": "Checks on executive power",
+      "source": {
+        "survey": "WVS Wave 7",
+        "item": "Q235",
+        "location": "Political culture and political regimes",
+        "url": "https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=16",
+        "summary": "Assessment of rule by a powerful leader unconstrained by parliament or elections.",
+        "scale": "government_system"
+      },
+      "adaptation": {
+        "prompt": "What limits, if any, should an elected legislature place on a national leader’s powers?",
+        "follow_up": {
+          "trigger": "The user discusses legislative oversight but leaves electoral accountability open.",
+          "prompt": "What say should voters have over whether that leader stays in office?"
+        },
+        "interpretation_limit": "Separate legislative checks from elections. Temporary emergency powers need not extend to ordinary government."
+      }
+    }
+  ]
+}

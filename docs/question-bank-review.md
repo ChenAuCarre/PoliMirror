@@ -1,50 +1,81 @@
 # PoliMirror question bank
 
-The [question bank](../data/question-bank.json) contains eight economic questions (E1–E8) and eight social questions (S1–S8). Each question is open-ended and includes a conditional follow-up. The unscored opening question about fares in the [sample conversation](example-conversation.md) is separate from the bank.
+The [question bank](../data/question-bank.json) contains eight economic questions (E1–E8) and eight social questions (S1–S8). Each question is open-ended and includes a conditional follow-up.
 
 ## What the bank covers
 
-Each axis has four topics. The two questions in each row explore different aspects of the same topic. This gives a future ranker a way to explore another context or change topics. The rows have no prescribed order or weight.
-
-| Axis | Topic | Questions and source items | What an answer can leave open |
+| Axis | Topic | First question | Second question |
 | --- | --- | --- | --- |
-| Economic | Taxation | E1 tax shares (HiLowTax), E8 health funding (NHSstax) | Support for tax-funded care leaves the distribution of taxes open. |
-| Economic | Markets | E2 ownership (Q107), E7 competition (Q109) | Publicly owned vehicles can serve competing operators. |
-| Economic | Provision | E3 responsibility (Q108), E5 benefit spending (MoreWelf) | Accepting a public duty leaves the budget and financing open. |
-| Economic | Distribution | E4 redistribution (Redistrb), E6 incentives (Q106) | Someone can value pay differences and still support transfers. |
-| Social | Privacy | S1 undisclosed collection (Q198), S6 public cameras (Q196) | Visible monitoring and secret access raise different questions. |
-| Social | Expression | S2 protest meetings (Protest1), S4 censorship (Censor) | Tolerance of dissent can coexist with restrictions on media. |
-| Social | Authority | S3 unjust laws (WrongLaw), S7 school obedience (Obey) | A classroom rule need not extend to civic life. |
-| Social | State power | S5 sentencing (StifSent), S8 executive checks (Q235) | Support for tougher sentences leaves electoral accountability open. |
-
-Balance here describes the opportunities to ask questions. The adapted bank has no validated relationship to compass coordinates. A person might repeat one claim across several topics or express different views in different settings. Future evaluation should examine those cases and skipped topics before deciding when evidence is sufficient.
-
-## Selection and verification
-
-The selection favors political preferences and judgments that can be clarified in ordinary language. Each entry draws on the questionnaire stem, shared instructions and response choices. The source summaries and option labels in JSON are paraphrases. Follow the item links for exact wording and administration.
-
-### British Social Attitudes
-
-- The [2019 self-completion questionnaire](https://doc.ukdataservice.ac.uk/doc/8772/mrdoc/pdf/8772_bsa_2019_capi_documentation_combined.pdf#page=180) gives five relative tax shares and an inability-to-choose option. [BSA 37, Table 8](https://natcen.ac.uk/sites/default/files/2023-08/bsa37_social-inequality-in-england-and-scotland_0.pdf#page=17) reports the five shares. The adjacent question about current tax levels measures something different.
-- The [2016 questionnaire](https://doc.ukdataservice.ac.uk/doc/8252/mrdoc/pdf/8252_bsa_2016_documentation.pdf#page=148) separates protest meetings from marches. [BSA 34, Table 1](https://natcen.ac.uk/sites/default/files/2023-08/bsa34_civil-liberties_final.pdf#page=10) combines the two supportive responses. The questionnaire gives all four positions and a separate inability-to-choose option.
-- The [2022 questionnaire](https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=84) and [BSA 40 technical details, pp. 14–16](https://natcen.ac.uk/sites/default/files/2023-09/BSA%2040%20Technical%20Details.pdf#page=14) describe the left–right, welfarism and libertarian–authoritarian batteries. The bank draws from all three and retains direct judgments on redistribution, benefit spending, obedience, punishment and censorship. Perceptions of fraud, job availability and employer behavior could reflect beliefs about local conditions. Capital punishment overlaps sentencing and raises a separate question about an irreversible penalty. The [health service principles](https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=45) add a concrete funding decision.
-- Item names follow the questionnaires and technical details. The [2022 variable list](https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_variable_list.pdf) uses `Redistrib` for Redistrb, `Morewelf` for MoreWelf and `NHSTax` for the NHSstax row. Use the grid and row when cross-checking editions.
-- The original attitude indices combine multiple items after aligning their directions. For example, raw WrongLaw code 1 indicates strong agreement with unconditional obedience, while the published index places the authoritarian end at 5. The bank preserves questionnaire codes only. Neither HiLowTax nor Protest1 belongs to those three published item lists.
-
-### World Values Survey, Wave 7
-
-- [Economic values, pp. 8–9](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=8) offers ten positions between opposing statements for Q106–Q110. Q107 runs from private to government ownership. Q108 runs from government to individual responsibility. Q110 concerns beliefs about the causes of success. Q111 adds an environmental trade-off that is hard to assign to one axis. Both are omitted.
-- [Government powers, p. 14](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=14) uses four choices from definite approval to definite opposition. Q196 and Q198 contrast public surveillance and undisclosed collection. Q197 would add another monitoring context. [Political systems, pp. 16–17](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=16) provides a four-choice evaluation of unconstrained leadership in Q235. Q240 asks for a political label and Q241–Q249 ask what defines democracy, so neither supplies a direct substitute for policy preferences.
-
-See [NatCen’s terms](https://natcen.ac.uk/terms-use) and [WVS data conditions](https://www.worldvaluessurvey.org/web/wvs-timeseries). The bank contains no respondent records or copied questionnaires.
+| Economic | Taxation | E1 Tax shares by income | E8 Health service funding |
+| Economic | Markets | E2 Bus and depot ownership | E7 Business competition |
+| Economic | Provision | E3 Responsibility for basic needs | E5 Welfare spending |
+| Economic | Distribution | E4 Income redistribution | E6 Rewards for effort |
+| Social | Privacy | S1 Access to travel records without notice | S6 Public surveillance cameras |
+| Social | Expression | S2 Protest meetings | S4 Media censorship |
+| Social | Authority | S3 Obeying unjust laws | S7 Obedience in schools |
+| Social | State power | S5 Sentence severity | S8 Limits on executive power |
 
 ## Reading an entry
 
-- `id` stays stable across rephrasings. `axis`, `topic` and `concept` describe the local question.
-- `source` identifies the survey, item, location, URL and original scope. Optional `routing` describes verified survey versions. Its absence makes no claim about eligibility.
-- `source.scale` names an entry in `scales`. Read either the coded `options` or the inclusive integer `range` and endpoint `anchors`. Keep `nonresponse` separate from substantive answers, including a neutral midpoint.
-- `adaptation` contains the local `prompt`, a `follow_up` with a plain-language trigger and prompt, and an `interpretation_limit`. A personalized question should preserve the distinction the follow-up probes. Skip that probe if the user already resolved it.
+The JSON file is a list of questions. Each has six fields.
 
-For example, the sample user would let private operators bid. E2 can ask about vehicle ownership next. An eventual extractor should preserve the user's words about bidding, leave ownership open and keep any later ownership claim scoped to transport. Q107 asks about business and industry in general.
+| Field | Use |
+| --- | --- |
+| `id` | Track answered and skipped questions across rephrasings. |
+| `axis` | Identify economic and social questions. |
+| `topic` | Find a topic the conversation has yet to cover. |
+| `prompt` | Ask the opening question for this item. |
+| `follow_up` | Ask its `prompt` when the reply matches its `trigger`. |
+| `interpretation_limit` | Identify what the reply leaves unresolved. |
+
+In the [sample conversation](example-conversation.md), the user wants private companies to bid for bus routes. E2’s follow-up asks who should own the vehicles. The user chooses the city and leaves depot ownership open.
 
 Run `python3 -B -m unittest discover -s tests` from the repository root to check the bank offline.
+
+## Survey sources and measurement scales
+
+The tables summarize the original items and response codes. Follow the item links for exact wording. PoliMirror asks open-ended adaptations.
+
+### British Social Attitudes
+
+| ID | Survey item | Original scope | Scale |
+| --- | --- | --- | --- |
+| E1 | [2019 HiLowTax](https://doc.ukdataservice.ac.uk/doc/8772/mrdoc/pdf/8772_bsa_2019_capi_documentation_combined.pdf#page=180), Q8a | Compare the share of income that high and low earners should pay in taxes. | Tax share |
+| E4 | [2022 Redistrb](https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=84), LeftRight row 1 | Agreement that government should shift income from better-off households to poorer ones. | Agreement |
+| E5 | [2022 MoreWelf](https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=84), Welfare2 row 2 | Support for expanding benefits for people in poverty even at the cost of higher taxes. | Agreement |
+| E8 | [2022 NHSstax](https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=45), NHSPrinciples1 row 3 | Should taxation remain the primary funding source for the British National Health Service? | NHS funding |
+| S2 | [2016 Protest1](https://doc.ukdataservice.ac.uk/doc/8252/mrdoc/pdf/8252_bsa_2016_documentation.pdf#page=148), Q2a | Should people and organisations be allowed to hold public meetings protesting government action? | Permission |
+| S3 | [2022 WrongLaw](https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=84), LibAuth row 5 | Agreement with an unconditional obligation to obey even a law considered wrong. | Agreement |
+| S4 | [2022 Censor](https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=84), LibAuth row 6 | Agreement that protecting public morals requires censoring films and magazines. | Agreement |
+| S5 | [2022 StifSent](https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=84), LibAuth row 2 | Agreement that penalties for breaking the law should become harsher. | Agreement |
+| S7 | [2022 Obey](https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_documentation_questionnaire.pdf#page=84), LibAuth row 4 | Agreement that schools should teach obedience to authority. | Agreement |
+
+- **Tax share** — 1 much higher share, 2 higher share, 3 equal share, 4 lower share, 5 much lower share.
+- **Agreement** — 1 strong agreement, 2 agreement, 3 neither agreement nor disagreement, 4 disagreement, 5 strong disagreement.
+- **NHS funding** — 1 definitely apply, 2 probably apply, 3 probably reject, 4 definitely reject.
+- **Permission** — 1 definitely allow, 2 probably allow, 3 probably prohibit, 4 definitely prohibit.
+
+E1 appeared in self-completion versions B and C, S2 in A and C. Both use 8 for “can’t choose”. [BSA 37, Table 8](https://natcen.ac.uk/sites/default/files/2023-08/bsa37_social-inequality-in-england-and-scotland_0.pdf#page=17) reports the five tax shares. [BSA 34, Table 1](https://natcen.ac.uk/sites/default/files/2023-08/bsa34_civil-liberties_final.pdf#page=10) combines the two responses in favor of allowing meetings.
+
+The 2022 survey asked the agreement items in versions 1–12 and E8 in versions 5–6. Code 8 means “don’t know” and 9 means the respondent declined. The [variable list](https://doc.ukdataservice.ac.uk/doc/9283/mrdoc/pdf/9283_bsa_2022_variable_list.pdf) uses `Redistrib` for `Redistrb`, `Morewelf` for `MoreWelf` and `NHSTax` for `NHSstax`.
+
+[BSA 40, pp. 14–16](https://natcen.ac.uk/sites/default/files/2023-09/BSA%2040%20Technical%20Details.pdf#page=14) explains how the left–right, welfarism and libertarian–authoritarian indices combine responses. For example, 1 on WrongLaw means strong agreement with unconditional obedience. The published index places the authoritarian end at 5.
+
+### World Values Survey, Wave 7
+
+| ID | Survey item | Original scope | Scale |
+| --- | --- | --- | --- |
+| E2 | [Q107](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=8), Card 9 | Which form of ownership should expand across business and industry? | 1–10, from more private ownership to more government ownership |
+| E3 | [Q108](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=8), Card 9 | Who should take greater responsibility for providing for people? | 1–10, from government provision for everyone to individuals providing for themselves |
+| E6 | [Q106](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=8), Card 9 | Preference between narrowing income gaps and strengthening incentives for individual effort. | 1–10, from narrower income gaps to stronger rewards for effort |
+| E7 | [Q109](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=9), Card 9 | Judgment of whether competition is beneficial or harmful. | 1–10, from beneficial competition to harmful competition |
+| S1 | [Q198](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=14), Government rights | Should the national government be entitled to gather information about any resident without their knowledge? | Government powers |
+| S6 | [Q196](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=14), Government rights | Whether government should have the right to use video surveillance in public places. | Government powers |
+| S8 | [Q235](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=16), Political culture and political regimes | Assessment of rule by a powerful leader unconstrained by parliament or elections. | Political system |
+
+- **Government powers** — 1 definitely yes, 2 probably yes, 3 probably no, 4 definitely no.
+- **Political system** — 1 very good, 2 fairly good, 3 fairly bad, 4 very bad.
+
+WVS uses −1 for “don’t know”, −2 for unanswered or refused, −3 for questions skipped by a filter and −5 for other missing or inapplicable responses.
+
+See [NatCen’s terms](https://natcen.ac.uk/terms-use) and [WVS data conditions](https://www.worldvaluessurvey.org/web/wvs-timeseries).

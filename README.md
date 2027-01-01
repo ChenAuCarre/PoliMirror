@@ -17,11 +17,11 @@ Two people might agree that taxes should fund public transport and disagree abou
 
 ## Sample conversation
 
-> **You** — I’d make rides free for people who can’t afford them and put the rest toward night buses.
->
-> **Polymera** — Why night buses in particular?
->
-> **You** — I used to finish work at eleven. The last bus left at ten forty. A free ticket wouldn’t have saved me a penny on the taxi home.
+> **You** — I’d let private companies bid for the routes. But the city should set the timetable. I used to finish work at eleven and the last bus left at ten forty.
+
+> **Polymera** — Would you want the operator to own the vehicles too?
+
+> **You** — I’d have the city own them. When a different company wins the contract on Friday, I still want a bus on Monday.
 
 [Read the full sample conversation](docs/example-conversation.md) to see how the chatbot explains its estimate. The chatbot labels an estimate provisional when evidence is limited. If either axis has no evidence, the chatbot gives a partial profile without plotting a point.
 

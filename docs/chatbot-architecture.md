@@ -47,13 +47,15 @@ A reply can have several intents. If the user corrects an answer and asks to fin
 
 ## How the chatbot chooses a follow-up
 
-In the [sample conversation](example-conversation.md), the user gives two priorities.
+In the [sample conversation](example-conversation.md), the user answers a question about ownership by describing who should run the buses.
 
-> I’d make rides free for people who can’t afford them and put the rest toward night buses.
+> I’d let private companies bid for the routes. But the city should set the timetable. I used to finish work at eleven and the last bus left at ten forty.
 
-DeepSeek identifies two preferences. The dialogue manager checks them against the user's words. Neither tells us who should pay, so the scoring engine leaves taxation open.
+The reply leaves vehicle ownership open, so the ranker selects E2’s stored follow-up, “Would you want the operator to own the vehicles too?” The answer explains why the user wants city ownership even when a private firm runs the service.
 
-The question ranker first tries to clarify a preference. Here DeepSeek phrases the follow-up as “Why night buses in particular?” The user explains that the last bus left before their shift ended. Now the chatbot can ask about funding without confusing a concern about access with a view on taxes.
+A personalized follow-up can explore a reason in the user’s own context. Asking how they got home reveals how much of their shift premium went toward taxi fares. Polymera uses that context to ask about help with living costs.
+
+Later, the user volunteers that higher earners should pay more. The ranker can go straight to E1’s follow-up about amounts and percentages, even though Polymera was asking about benefit spending.
 
 Once the reasoning is clear, the ranker favors topics that have received less attention. It avoids skipped and answered questions. It can select a stored prompt from the [question bank](question-bank-review.md) or ask DeepSeek to phrase a follow-up for a specific purpose. Each stored follow-up describes when it applies and which distinction to preserve. The bank groups questions by axis and topic so the ranker can explore a different context. This requires no model training.
 

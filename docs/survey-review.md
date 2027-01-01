@@ -12,14 +12,9 @@
 
 The questionnaires could guide topic selection without downloading individual responses. The cited items use fixed response options. They do not supply labeled conversational replies for training a stance classifier.
 
-## Check against the sample conversation
+## Question bank pilot
 
-| What the user says | Related item | What remains uncertain |
-| --- | --- | --- |
-| Higher earners should pay a larger income share to fund buses | BSA Redistrb | The user supports progressive funding here. Their general view of income redistribution is still open. |
-| Private operators may bid while the city sets routes and schedules | WVS Q107 | Operating a service and owning it are different decisions. Ask about ownership before scoring that concept. |
-| Police access should be targeted and reviewed | WVS Q198 | Keep the user's emergency exception. Their view on all forms of surveillance is unknown. |
-| A group should be allowed to meet despite opposition | BSA Censor | Access to a public venue differs from moral censorship of media. Look for an item closer to freedom of assembly. |
+The [question bank review](question-bank-review.md) maps six candidate items to the sample conversation. It adds BSA 37 on tax shares and BSA 34 on public meetings. These match the sample more closely than the general redistribution and censorship items in BSA 40.
 
 ## Before choosing a source
 

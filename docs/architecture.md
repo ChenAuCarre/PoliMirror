@@ -1,6 +1,6 @@
-# Polymera architecture proposal
+# PoliMirror architecture proposal
 
-**Agreed for the first version.** Polymera uses a provider-independent inference API to interpret replies and classify political stances. The application controls dialogue and scoring. The first version includes no model training or fine-tuning.
+**Agreed for the first version.** PoliMirror uses a provider-independent inference API to interpret replies and classify political stances. The application controls dialogue and scoring. The first version includes no model training or fine-tuning.
 
 We still need to choose the provider, [survey sources](survey-review.md), scoring rules and stopping criteria. The [sample conversation](example-conversation.md) illustrates the experience.
 
@@ -53,5 +53,5 @@ Before sending real replies to a provider, review retention and data-use terms, 
 ## Decisions for review
 
 - Which survey concepts transfer to the intended audience? See the [preliminary source review](survey-review.md).
-- What evidence supports each scoring rule, and when should Polymera leave an axis unresolved?
+- What evidence supports each scoring rule, and when should PoliMirror leave an axis unresolved?
 - Which provider meets the interpretation, privacy, latency and cost requirements in a pilot?

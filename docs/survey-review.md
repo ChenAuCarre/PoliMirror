@@ -1,4 +1,4 @@
-# Candidate survey sources for Polymera
+# Candidate survey sources for PoliMirror
 
 **Preliminary review.** British Social Attitudes (BSA) and the World Values Survey (WVS) are candidates. Neither has been selected. This review covers published questionnaires and methods only. No respondent data was imported. The proposal excludes synthetic training and evaluation datasets.
 

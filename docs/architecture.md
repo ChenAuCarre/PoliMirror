@@ -45,6 +45,14 @@ Keep `DEEPSEEK_API_KEY` on the server. Before collecting real replies, review De
 
 ## Demo checks
 
-- Replay the [sample conversation](example-conversation.md). Check that asking about taxes adds no stance and a correction updates the earlier answer.
-- Verify that repeated answers add no weight. Test all three [profile outcomes](chatbot-architecture.md#how-the-chatbot-explains-the-result) when the user finishes early or the ranker runs out of questions.
+- Replay the [sample conversation](example-conversation.md). Check that asking about taxes adds no stance, a correction updates the earlier answer and the final answer counts before the chatbot honors the request to finish.
+- Verify that repeated answers add no weight.
 - Check the marker in all four quadrants. For coordinates from −1 to +1, use `cx = 370 × economic` and `cy = −370 × social` inside the SVG’s centered group.
+
+Test each [profile outcome](chatbot-architecture.md#how-the-chatbot-explains-the-result) with the corresponding evidence and stopping condition.
+
+| Evidence | How the conversation ends | Expected result |
+| --- | --- | --- |
+| Sufficient on both axes | The scoring engine reports enough evidence. | Plot an estimated position without asking another question. |
+| Some on both axes, limited on at least one | The user asks to finish, as in the sample, or no useful questions remain. | Plot a provisional position and explain what remains uncertain. |
+| None on one or both axes | The user asks to finish or no useful questions remain. | Show a partial profile and leave the compass unmarked. |

@@ -46,5 +46,5 @@ Keep `DEEPSEEK_API_KEY` on the server. Before collecting real replies, review De
 ## Demo checks
 
 - Replay the [sample conversation](example-conversation.md). Check that asking about taxes adds no stance and a correction updates the earlier answer.
-- Verify that repeated answers add no weight and insufficient evidence leaves the compass unmarked.
+- Verify that repeated answers add no weight. Test all three [profile outcomes](chatbot-architecture.md#how-the-chatbot-explains-the-result) when the user finishes early or the ranker runs out of questions.
 - Check the marker in all four quadrants. For coordinates from −1 to +1, use `cx = 370 × economic` and `cy = −370 × social` inside the SVG’s centered group.

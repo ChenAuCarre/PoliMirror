@@ -23,7 +23,7 @@ Two people might agree that taxes should fund public transport and disagree abou
 >
 > **You** — I used to finish work at eleven. The last bus left at ten forty. A free ticket wouldn’t have saved me a penny on the taxi home.
 
-[Read the full sample conversation](docs/example-conversation.md) to see how the chatbot explains its estimate. If the answers leave either axis unclear, the compass stays unmarked.
+[Read the full sample conversation](docs/example-conversation.md) to see how the chatbot explains its estimate. The chatbot labels an estimate provisional when evidence is limited. If either axis has no evidence, the chatbot gives a partial profile without plotting a point.
 
 ## Documentation
 

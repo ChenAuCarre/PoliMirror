@@ -14,9 +14,17 @@ flowchart TD
     Score -->|More evidence needed| Rank
     Bank[("Question bank")] --> Rank
     Rank -->|Question selected| Ask["Ask a stored or personalized question"]
-    DM -->|Finish| Result["Explain the result or remaining gaps"]
+    DM -->|User asks to finish| Result["Generate political profile"]
     Score -->|Enough evidence| Result
     Rank -->|No useful question left| Result
+    Result --> Both{"Evidence on both axes?"}
+    Both -->|Yes| Enough{"Sufficient on both?"}
+    Enough -->|Yes| Plot["Plot estimated position"]
+    Enough -->|No| Provisional["Plot provisional position"]
+    Both -->|No| Partial["Show a partial profile without a marker"]
+    Plot --> Explain["Explain reasoning and uncertainty"]
+    Provisional --> Explain
+    Partial --> Explain
 ```
 
 ## What the chatbot listens for
@@ -31,7 +39,7 @@ An **intent** describes what the user wants to do. A **stance** describes their 
 | `uncertain` | Preserve uncertainty and offer clarification or a skip. |
 | `revise` | Update the referenced claim. Ask which claim if the reference is ambiguous. |
 | `skip` | Move on without adding evidence for the skipped question. |
-| `finish` | End questioning and explain any gaps. |
+| `finish` | Stop asking questions and generate the profile. |
 
 A reply can have several intents. If the user corrects an answer and asks to finish, the manager applies the correction before showing the result.
 
@@ -51,4 +59,14 @@ Once the reasoning is clear, the ranker favors topics that have received less at
 
 The scoring engine counts each distinct position once and preserves exceptions. In the example, the user allows urgent access to travel records with later judicial review. Their objection to bulk access still stands.
 
-The dialogue manager explains which answers influenced each axis. If either axis lacks support, it explains what remains unclear and leaves the compass unmarked. The scoring rules and minimum evidence for each axis are still open.
+Every conversation ends with a profile. The evidence on each axis determines what appears on the compass.
+
+| Evidence at the end | What the user sees |
+| --- | --- |
+| Sufficient on both axes | An estimated position and the answers that shaped each coordinate. |
+| Some on both axes, but limited on either | A marker labeled **provisional** and an explanation of which conclusions could change with more answers. |
+| None on one or both axes | A **partial profile** and an unmarked compass. Explain what the answers support and which views remain unknown. |
+
+For example, if the user only discusses taxation, the chatbot can explain their economic views. It leaves the social axis unknown. A score of zero would imply a centrist view.
+
+The rule for distinguishing limited from sufficient evidence still needs to be defined.

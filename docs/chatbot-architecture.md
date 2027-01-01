@@ -16,9 +16,9 @@ flowchart TD
     Manager -->|Answer or correction| Update["Update evidence"]
     Update --> Score["Scoring engine assesses both axes"]
     Score --> Decide{"Continue?"}
-    Manager -->|Skip| Rank["Question ranker"]
+    Manager -->|Skip| Decide
     Manager -->|Finish| Result["Explain the result or remaining gaps"]
-    Decide -->|Yes| Rank
+    Decide -->|Yes| Rank["Question ranker"]
     Decide -->|No| Result
     Bank[("Question bank")] --> Rank
     Rank -->|No useful question| Result
@@ -28,7 +28,7 @@ flowchart TD
     Explain --> Message
 ```
 
-The diagram shows common paths. A single reply can take more than one. If someone corrects a previous answer and asks to finish, the manager applies the correction and recomputes the assessment before showing the result.
+A skip removes the question from consideration and leaves existing evidence unchanged. A request to finish uses the latest assessment. A single reply can take more than one. If someone corrects a previous answer and asks to finish, the manager applies the correction and recomputes the assessment before showing the result.
 
 ## What the chatbot listens for
 
@@ -63,7 +63,7 @@ In the [sample conversation](example-conversation.md), the user gives two priori
 | --- | --- |
 | Source review | Reviewers identify concepts, response scales and any fixed routing in the [candidate surveys](survey-review.md). |
 | Conversational adaptation | Before deployment, reviewers turn a concept into a neutral prompt and define when to probe further. The [question bank review](question-bank-review.md) pairs each candidate with a follow-up and limits on interpretation. |
-| Runtime generation | The ranker selects a stored question or a follow-up objective. For an objective, DeepSeek uses the relevant reply to phrase one neutral question. If generation fails, use the stored fallback. |
+| Runtime generation | The ranker selects a stored question or a follow-up objective. For an objective, a second DeepSeek request uses the relevant reply to phrase one neutral question. If generation fails, use the stored fallback. |
 
 Adaptation and runtime generation produce questions for the conversation. Neither requires generating a dataset of user answers. The first release uses inference without model training or fine-tuning.
 
@@ -73,4 +73,4 @@ The manager checks whether both axes have enough independent evidence. If more i
 
 The scoring engine uses only active evidence. For example, allowing urgent police access with later judicial review qualifies the earlier approval rule. The user's separate objection to bulk access still stands. Repeating the same claim adds no weight.
 
-The final explanation links each axis to the user's reasons and conditions. When either axis lacks support, PoliMirror explains the gaps and omits the compass marker. The scoring rules and minimum coverage still require validation.
+The dialogue manager builds the explanation from the assessment and the supporting user passages. It links each axis to the user’s reasons and conditions. When either axis lacks support, PoliMirror explains the gaps and omits the compass marker. The scoring rules and minimum coverage still require validation.

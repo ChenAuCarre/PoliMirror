@@ -15,7 +15,7 @@ flowchart TB
     Inference <--> Model["DeepSeek Flash"]
 ```
 
-The backend loads the versioned question bank and scoring rubric at startup. Conversation history stays in session memory.
+At startup the backend loads a versioned [conversational question bank](question-bank-review.md#what-to-extract-and-what-to-define) and a separate scoring rubric. The source catalogue supports review and traceability. The running chatbot needs no survey respondent data. Conversation history stays in session memory.
 
 ## Technology stack
 
@@ -32,7 +32,7 @@ The backend loads the versioned question bank and scoring rubric at startup. Con
 
 ## Inference module
 
-The inference module sends DeepSeek the current question, the user’s reply and any earlier messages needed to understand it. DeepSeek returns the user’s intent and any positions, reasons or conditions they expressed. The module handles the prompt, credentials and response validation.
+The inference module sends DeepSeek the current question, the user’s reply and any earlier messages needed to understand it. DeepSeek returns one or more intents and any positions, reasons or conditions they expressed. The module handles the prompt, credentials and response validation.
 
 Interpreting a reply takes one request. A follow-up that needs personalized wording uses a second request after ranking. Stored questions require no generation. Both operations use a [DeepSeek Flash](https://api-docs.deepseek.com/quick_start/pricing/) request with [thinking disabled](https://api-docs.deepseek.com/guides/thinking_mode) and [JSON output](https://api-docs.deepseek.com/guides/json_mode).
 
@@ -44,7 +44,7 @@ Interpreting a reply takes one request. A follow-up that needs personalized word
 }
 ```
 
-The prompt specifies the expected JSON structure. Pydantic validates the expected response for each operation, either intents and claims or a question. The dialogue manager checks evidence references against the session before accepting any changes.
+The prompt specifies the expected JSON structure. Pydantic validates either a turn interpretation or a generated question. The dialogue manager checks quoted passages and claim references against the current session. Only the scoring engine calculates coordinates.
 
 ## Conversation lifecycle
 
@@ -67,8 +67,10 @@ sequenceDiagram
         AI-->>DM: Intents and candidate claims
         alt Clarification, explanation or uncertainty alone
             DM-->>UI: Explain and resume current question
-        else Valid answer, revision, skip or finish
-            DM->>DM: Apply changes to active evidence
+        else Answer, revision, skip or finish
+            opt New or revised claims
+                DM->>DM: Update active evidence
+            end
             DM->>S: Assess both axes
             S-->>DM: Evidence, gaps and available scores
             alt Continue
@@ -129,9 +131,9 @@ Before using real replies, review DeepSeek’s retention terms. Tell users befor
 
 ## Verification
 
-- Replay the sample with fixed interpretations. Verify message order, clarification, correction and evidence references.
+- Replay the sample with fixed interpretations. Verify message order, clarification, correction and evidence references. Treat the sample marker as an illustration, never a scoring target.
 - Check that repeated claims leave scores unchanged and insufficient evidence produces no marker.
 - Test all four quadrants, the origin and axis endpoints against the SVG coordinate mapping.
-- Exercise duplicate submissions, invalid model output, timeouts and expired sessions.
+- Exercise duplicate submissions, invalid model output, timeouts, fallback wording and expired sessions.
 - With consent, evaluate stance accuracy, missed conditions, correction errors and response latency on independently annotated replies.
 - Compare adaptive and fixed question order using the same bank. Measure how many questions reach the same coverage and how often participants correct their summaries.

@@ -1,6 +1,6 @@
 # PoliMirror question bank review
 
-**Recommendation for the first implementation.** Start with six candidate items from British Social Attitudes (BSA) and the World Values Survey (WVS). Review them as a small conversational pilot before expanding the bank. The repository currently has a [sample conversation](example-conversation.md) and a [survey review](survey-review.md). It has no executable question bank or approved scoring key.
+**First implementation step.** Build a source catalogue for the six candidate items below from British Social Attitudes (BSA) and the World Values Survey (WVS). The [survey review](survey-review.md) identifies what still needs verification. The local IDs E1–E3 and S1–S3 refer to proposed dialogue questions. They are separate from survey identifiers and carry no scoring weights.
 
 The questions below are proposed English dialogue prompts written for PoliMirror. The source links identify the underlying survey concepts. No questionnaire text, respondent records or simulated answers are imported.
 
@@ -22,7 +22,7 @@ The questions below are proposed English dialogue prompts written for PoliMirror
 
 ## How the sample should drive selection
 
-Keep the free-fares opener as an **unscored conversation starter**. It can reveal a concern about affordability, service frequency or public spending. None of those alone answers E1.
+Keep the [sample conversation’s](example-conversation.md) free-fares opener as an **unscored conversation starter**. It can reveal a concern about affordability, service frequency or public spending. None of those alone answers E1.
 
 1. The user asks about taxes. Explain the funding trade-off and return to the topic. No stance has been expressed.
 2. The user later specifies a higher income share for higher earners. Record transport-specific evidence for E1. Ask about broader taxes only if that distinction matters.
@@ -36,17 +36,22 @@ The transcript alone leaves ownership and notification open. Its illustrated dot
 
 | Record | Fields | Origin |
 | --- | --- | --- |
-| Source item | Survey, edition, language, item ID or table locator, page, URL, response options in order, missing codes and reuse status | Extract from a specific questionnaire or codebook. A report table can identify a candidate while exact coding is pending. |
-| Dialogue question | Stable local ID, source reference, concept, proposed axis, opening prompt, follow-up triggers, scope and exclusions | Curate and review in PoliMirror. Keep several prompts for one concept linked to avoid duplicate evidence. |
-| Turn interpretation | Intents, target, stance, reason, conditions, supporting passage and ID of any revised claim | Produce at runtime from the user's reply and relevant context. |
+| Source item | Survey, edition, language, item ID or table locator, page, URL, response options in order, scale direction, missing codes, routing conditions, interviewer instructions and reuse status | Extract from a specific questionnaire or codebook. A report table can identify a candidate while exact coding is pending. |
+| Dialogue question | Stable local ID, source reference, concept, proposed axis, opening prompt, follow-up triggers, optional objectives, fallback wording, scope and exclusions | Curate and review in PoliMirror. Keep several prompts for one concept linked to avoid duplicate evidence. |
+| Turn interpretation | One or more intents and zero or more claims. Each claim records its target, stance, supporting turn and passage, plus any reason, conditions or revised claim ID | Produce at runtime from the user's reply and relevant context. |
 | Scoring rule | Eligible evidence, direction, weight and minimum coverage | Review separately. No values are assigned in this pilot. |
 
 The surveys supply response options and some fixed question sequences. PoliMirror defines the [shared conversational intents](chatbot-architecture.md#what-the-chatbot-listens-for) once for all questions. Give each trigger a reviewed follow-up prompt. If it also has an objective for personalized wording, keep the prompt as a fallback. For E2, the objective is to distinguish who operates a route from who owns the vehicles. The ranker selects the objective before DeepSeek phrases it.
 
-## Checks before extraction
+## Source catalogue checks
+
+For each item, distinguish a verified absence of routing from an unknown rule. Preserve the source’s own option codes and conditions. Link each adaptation to its source record. A project-authored opener can stand alone if marked unscored.
 
 - **Lock the edition.** E1 and S2 currently have report locators. Confirm questionnaire identifiers and codebooks before importing numerical response codes. E1 compares income shares, whereas Table 7 asks about current tax levels.
 - **Preserve direction.** WVS Q107 runs from private to government ownership, Q108 from government to individual responsibility. Q198 runs from allowing to rejecting the power. Keep missing responses outside the scale. Never convert raw option numbers directly to compass coordinates.
 - **Exclude misleading matches.** [WVS Q211, p. 15](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=15) asks about personal participation in demonstrations. It cannot answer whether someone supports other people's right to assemble.
 - **Check reuse.** Review [NatCen’s terms](https://natcen.ac.uk/terms-use) and [WVS data conditions](https://www.worldvaluessurvey.org/web/wvs-timeseries) for the intended use. Dataset access alone does not establish permission to republish item text. Keep the public inventory limited to references, concepts and original prompts pending review.
-- **Pilot before scoring.** Have reviewers check the source mappings and ask consenting participants how they understood each prompt. Test mixed intents, corrections and unsupported inferences before expanding the bank.
+
+## Pilot before scoring
+
+Have reviewers check the source mappings and ask consenting participants how they understood each prompt. Test mixed intents, corrections and unsupported inferences before expanding the bank.

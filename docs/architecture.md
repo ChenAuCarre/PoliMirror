@@ -1,12 +1,10 @@
 # PoliMirror architecture
 
-PoliMirror is a web chatbot that asks open-ended questions, adapts to the user's reasoning and explains an estimated position on a two-dimensional political compass.
-
-This document describes the **proposed first release**. The repository currently contains the [sample conversation](example-conversation.md) and [compass artwork](../assets/political-compass.svg). The application and HTTP endpoints below are planned.
+This design describes the planned first release. See the [sample conversation](example-conversation.md) for the user experience.
 
 ## High-level architecture
 
-The browser talks to one Python application. The backend owns the conversation, selects the next question and computes the result. A replaceable inference adapter is the only module that communicates with an external language model.
+The browser talks to a single FastAPI application. DeepSeek Flash interprets replies through a dedicated inference module. Python code manages the dialogue, chooses questions and calculates the political profile.
 
 ```mermaid
 flowchart TB
@@ -17,7 +15,7 @@ flowchart TB
         State[("Session memory")]
         Rank["Question ranker"]
         Score["Scoring engine"]
-        NLP["Inference adapter"]
+        NLP["Inference module"]
         Bank["Question bank"]
         Rules["Scoring rubric"]
         HTTP <--> DM
@@ -29,10 +27,10 @@ flowchart TB
         Rules --> Score
     end
     UI <-->|HTTPS and JSON| HTTP
-    NLP <-->|Selected context and interpretation| Model["External LLM provider"]
+    NLP <-->|Selected context and interpretation| Model["DeepSeek Flash"]
 ```
 
-The arrows show data exchange. The question bank and rubric are versioned files loaded at startup. They contain no conversation history.
+The backend loads the versioned question bank and scoring rubric at startup. Conversation history stays in session memory.
 
 ## Technology stack
 
@@ -42,21 +40,26 @@ The arrows show data exchange. The question bank and rubric are versioned files 
 | Visualization | Inline SVG | Add a marker to a copy of the project compass |
 | HTTP interface | Python, FastAPI, Pydantic | Validate requests, responses and model output |
 | Conversation logic | Python modules | Manage turns, rank questions and evaluate evidence |
-| Language understanding | Provider-independent inference API | Extract intent, policy stances, reasons and conditions in one request |
+| Language understanding | DeepSeek Flash | Extract intent, policy stances, reasons and conditions in one request |
 | Storage | Process memory and versioned JSON files | Separate temporary sessions from reusable questions and rules |
-| Tests | pytest and a fake inference adapter | Replay turns and exercise failure paths without network calls |
+| Tests | pytest with stubbed interpretations | Replay turns and exercise failure paths without network calls |
 | Deployment | Docker, Uvicorn | Serve the built frontend and backend from one origin with a single worker |
 
-## Runtime modules
+## Inference module
 
-| Module | Input | Output and responsibility |
-| --- | --- | --- |
-| Dialogue manager | Session and incoming message | Coordinates interpretation, evidence updates and the next action. Commits one completed turn at a time. |
-| Inference adapter | Current question, reply and relevant earlier turns | Returns a provider-neutral interpretation. Isolates credentials, prompts, model names and response parsing. |
-| Session store | Session identifier and turn identifier | Holds the current question, turns, active evidence, skipped questions, file versions and prior responses for retries. |
-| Question ranker | Active evidence, unanswered topics and question history | Returns a question ID and the reason for selecting it. |
-| Scoring engine | Active evidence and rubric version | Returns an assessment for each axis, supporting evidence IDs and unresolved gaps. |
-| Profile builder | Assessment and referenced evidence | Produces a plain-language explanation that preserves exceptions and uncertainty. Only the scoring engine sets coordinates. |
+The dialogue manager calls `interpret(question, reply, context)`. The module owns the prompt, API credentials, request settings and response validation. Tests can supply fixed interpretations through the same function signature.
+
+Each turn uses one [DeepSeek Flash](https://api-docs.deepseek.com/quick_start/pricing/) request with [thinking disabled](https://api-docs.deepseek.com/guides/thinking_mode) and [JSON output](https://api-docs.deepseek.com/guides/json_mode).
+
+```json
+{
+  "model": "deepseek-flash",
+  "thinking": { "type": "disabled" },
+  "response_format": { "type": "json_object" }
+}
+```
+
+The prompt specifies the expected JSON structure. Pydantic validates the returned intents and claims. The dialogue manager checks evidence references against the session before accepting any changes.
 
 ## Conversation lifecycle
 
@@ -66,7 +69,7 @@ Starting a session returns two separate messages in order, the fixed welcome and
 sequenceDiagram
     participant UI as Browser
     participant DM as Dialogue manager
-    participant AI as Inference adapter
+    participant AI as Inference module
     participant S as Scoring engine
     participant Q as Question ranker
     UI->>DM: Start session
@@ -106,35 +109,13 @@ The proposed endpoints use JSON. The backend binds each conversation to an opaqu
 | `POST /api/turns` | Client-generated `turn_id` and `text` | Returns ordered messages, session status and an optional profile |
 | `DELETE /api/sessions/current` | Current session cookie | Clears the conversation and expires the cookie |
 
-For example, the first user reply in the [sample conversation](example-conversation.md) produces a clarification. The browser receives no score.
-
-```json
-{
-  "turn_id": "turn-01",
-  "text": "Would that mean higher taxes?"
-}
-```
-
-```json
-{
-  "status": "active",
-  "messages": [
-    {
-      "role": "assistant",
-      "text": "It could, depending on how the city replaces the money from fares. Suppose the city has a fixed amount of extra money this year. How would you spend it?"
-    }
-  ],
-  "profile": null
-}
-```
-
-A completed session returns `status: "complete"` with a profile containing an explanation and either a position or a list of missing evidence. The client never supplies scores or prior evidence.
+The client sends only the turn ID and text. While the conversation is active, the profile is empty. On completion the backend returns an explanation with either a compass position or the evidence gaps that prevent one.
 
 ## Evidence and question selection
 
 Each question record describes its ID, wording, topic, intended concept, source reference and permitted follow-ups. A separate rubric maps supported concepts to an axis and defines how to combine evidence. The [survey review](survey-review.md) explains why some topics have only a partial match to published survey items.
 
-Each interpreted claim records a policy target, stance, supporting turn and passage, plus any reason, condition or earlier claim it revises. The backend checks that cited passages occur in the user's messages and that referenced claims belong to the session. A valid quotation alone cannot guarantee a correct interpretation.
+Each interpreted claim records a policy target, stance, supporting turn and passage, plus any reason, condition or earlier claim it revises. Quoted passages must appear in the user’s messages and revised claims must belong to this session.
 
 | Situation from the sample | Evidence update | Dialogue action |
 | --- | --- | --- |
@@ -159,16 +140,16 @@ The [base SVG](../assets/political-compass.svg) centers its plotting group at `(
 
 ## Deployment and failure handling
 
-The proposed demo runs one application container. Vite builds static assets during the image build. FastAPI serves those assets and the JSON endpoints. Only the backend receives the inference credential. A second worker or replica would require shared session storage to keep conversations consistent.
+One Uvicorn worker serves the Vite build and JSON endpoints in a single container. The backend reads `DEEPSEEK_API_KEY` from its environment. Multiple workers would require shared session storage.
 
 | Event | Expected behavior |
 | --- | --- |
 | A request is retried | Return the stored response for the same turn ID and text. Reject reuse with different text. |
 | Model output is malformed or references unknown evidence | Discard the proposed changes, preserve the current question and offer a retry. |
-| The provider times out | Leave the turn uncommitted. The client can retry with the same ID. |
+| DeepSeek times out | Leave the turn uncommitted. The client can retry with the same ID. |
 | The session expires or the process restarts | Explain that the conversation has expired and offer a fresh session. |
 
-Disclose external processing before the first reply. Send only the context needed to interpret the turn. Keep message text and political profiles out of logs. Clear session data on deletion or expiry. Provider retention requires separate review.
+Before using real replies, review DeepSeek’s retention terms. Tell users before they type that DeepSeek processes their messages. Send only relevant context, exclude replies and profiles from logs, and clear local sessions on deletion or expiry.
 
 ## Verification
 
@@ -176,5 +157,5 @@ Disclose external processing before the first reply. Send only the context neede
 - Check that repeated claims leave scores unchanged and insufficient evidence produces no marker.
 - Test all four quadrants, the origin and axis endpoints against the SVG coordinate mapping.
 - Exercise duplicate submissions, invalid model output, timeouts and expired sessions.
-
-See [architecture decisions and open questions](architecture-decisions.md) for the inference choice and evaluation plan.
+- With consent, evaluate stance accuracy, missed conditions, correction errors and response latency on independently annotated replies.
+- Compare adaptive and fixed question order using the same bank. Measure how many questions reach the same coverage and how often participants correct their summaries.

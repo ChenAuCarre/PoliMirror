@@ -61,8 +61,8 @@ In the [sample conversation](example-conversation.md), the user gives two priori
 
 | Stage | What happens |
 | --- | --- |
-| Source review | Reviewers identify concepts, response scales and any fixed routing in the [candidate surveys](survey-review.md). |
-| Conversational adaptation | Before deployment, reviewers turn a concept into a neutral prompt and define when to probe further. The [question bank review](question-bank-review.md) pairs each candidate with a follow-up and limits on interpretation. |
+| Source catalogue | Record the concepts, response scales and routing rules from [BSA and WVS](question-bank-review.md#survey-sources). |
+| Conversational adaptation | Before deployment, reviewers turn a concept into a neutral prompt and define when to probe further. The [question bank](question-bank-review.md) pairs each candidate with a follow-up and limits on interpretation. |
 | Runtime generation | The ranker selects a stored question or a follow-up objective. For an objective, a second DeepSeek request uses the relevant reply to phrase one neutral question. If generation fails, use the stored fallback. |
 
 Adaptation and runtime generation produce questions for the conversation. Neither requires generating a dataset of user answers. The first release uses inference without model training or fine-tuning.

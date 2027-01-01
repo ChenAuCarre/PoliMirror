@@ -29,4 +29,4 @@ Two people might agree that taxes should fund public transport and disagree abou
 
 - [Chatbot architecture](docs/chatbot-architecture.md) explains how the chatbot interprets replies, chooses follow-ups and builds a profile.
 - [Project architecture](docs/architecture.md) covers the planned application, technology stack and HTTP interface.
-- [Survey review](docs/survey-review.md) and [question bank review](docs/question-bank-review.md) describe the first implementation step, cataloguing six candidate survey items before adapting them for conversation.
+- The [question bank](docs/question-bank-review.md) pairs six BSA and WVS survey items with conversational prompts and follow-ups.

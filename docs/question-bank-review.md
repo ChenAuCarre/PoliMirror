@@ -1,8 +1,15 @@
-# PoliMirror question bank review
+# PoliMirror question bank
 
-**First implementation step.** Build a source catalogue for the six candidate items below from British Social Attitudes (BSA) and the World Values Survey (WVS). The [survey review](survey-review.md) identifies what still needs verification. The local IDs E1–E3 and S1–S3 refer to proposed dialogue questions. They are separate from survey identifiers and carry no scoring weights.
+The pilot pairs six survey items with open-ended questions and follow-ups written for PoliMirror. E1–E3 and S1–S3 are local question IDs. Each row links to the source behind the question.
 
-The questions below are proposed English dialogue prompts written for PoliMirror. The source links identify the underlying survey concepts. No questionnaire text, respondent records or simulated answers are imported.
+## Survey sources
+
+| Survey | What it contributes | How to read the responses |
+| --- | --- | --- |
+| British Social Attitudes (BSA) | Tax shares (E1), public meetings (S2) and obedience to law (S3) | [BSA 40](https://natcen.ac.uk/sites/default/files/2023-09/BSA%2040%20Technical%20Details.pdf#page=14) describes separate economic and social scales. E1 and S2 come from other reports and need their own response codes. |
+| World Values Survey (WVS), Wave 7 | Ownership (E2), responsibility for basic needs (E3) and privacy (S1) | Higher values favor government ownership on Q107, individual responsibility on Q108 and tighter limits on covert collection on Q198. |
+
+Survey codes describe the original response options. PoliMirror’s scoring rubric remains open. The pilot uses no respondent records or synthetic training or evaluation data.
 
 ## Economic questions
 
@@ -20,38 +27,21 @@ The questions below are proposed English dialogue prompts written for PoliMirror
 | S2 · [BSA 34, pp. 10–11, Table 1](https://natcen.ac.uk/sites/default/files/2023-08/bsa34_civil-liberties_final.pdf#page=10) | What limits, if any, should a city place on public meetings opposing its policies? | If opposition from residents is mentioned, ask “What would justify cancelling a meeting?” | Distinguish objections to a viewpoint from safety concerns. A right to meet does not settle entitlement to a particular venue. |
 | S3 · [BSA 40, WrongLaw, p. 15](https://natcen.ac.uk/sites/default/files/2023-09/BSA%2040%20Technical%20Details.pdf#page=15) | How should someone decide whether to follow a law they believe is unjust? | If the user gives one example, ask “What would change your answer in another case?” | Separate a judgment about the duty to obey from a prediction of punishment or personal risk. |
 
-## How the sample should drive selection
+## How the bank guides a conversation
 
-Keep the [sample conversation’s](example-conversation.md) free-fares opener as an **unscored conversation starter**. It can reveal a concern about affordability, service frequency or public spending. None of those alone answers E1.
+The [sample conversation](example-conversation.md) opens with an unscored question about free fares. Asking whether taxes would rise reveals no political stance. Later, the user favors a higher tax rate for higher earners to fund buses. That gives E1 a transport-specific answer.
 
-1. The user asks about taxes. Explain the funding trade-off and return to the topic. No stance has been expressed.
-2. The user later specifies a higher income share for higher earners. Record transport-specific evidence for E1. Ask about broader taxes only if that distinction matters.
-3. Competitive bids concern operation. Use E2 to clarify ownership before treating that concept as covered. E3 offers a different setting if the conversation is too concentrated on transport.
-4. The emergency exception modifies the approval rule. Keep the objection to bulk access. S1 remains unresolved on notification.
-5. The public hall example supplies conditional evidence about assembly. S2 is a closer match than media censorship. Avoid repeating a question already answered.
-
-The transcript alone leaves ownership and notification open. Its illustrated dot should not become an expected test score.
+A preference for private operators leaves E2 open. When the ranker selects the ownership follow-up, the chatbot can use the stored wording or ask DeepSeek to phrase it in context. If generation fails, the chatbot uses the stored question. The [chatbot architecture](chatbot-architecture.md) explains how it handles replies and corrections.
 
 ## What to extract and what to define
 
-| Record | Fields | Origin |
-| --- | --- | --- |
-| Source item | Survey, edition, language, item ID or table locator, page, URL, response options in order, scale direction, missing codes, routing conditions, interviewer instructions and reuse status | Extract from a specific questionnaire or codebook. A report table can identify a candidate while exact coding is pending. |
-| Dialogue question | Stable local ID, source reference, concept, proposed axis, opening prompt, follow-up triggers, optional objectives, fallback wording, scope and exclusions | Curate and review in PoliMirror. Keep several prompts for one concept linked to avoid duplicate evidence. |
-| Turn interpretation | One or more intents and zero or more claims. Each claim records its target, stance, supporting turn and passage, plus any reason, conditions or revised claim ID | Produce at runtime from the user's reply and relevant context. |
-| Scoring rule | Eligible evidence, direction, weight and minimum coverage | Review separately. No values are assigned in this pilot. |
+| Record | Contents |
+| --- | --- |
+| Source catalogue | Survey, edition, language, item ID or table reference, page, URL, ordered response codes, missing values, interviewer instructions, routing and reuse status |
+| Conversational question bank | Local ID, source reference, concept, axis, prompt, follow-up trigger, optional objective, fallback wording and limits on interpretation |
 
-The surveys supply response options and some fixed question sequences. PoliMirror defines the [shared conversational intents](chatbot-architecture.md#what-the-chatbot-listens-for) once for all questions. Give each trigger a reviewed follow-up prompt. If it also has an objective for personalized wording, keep the prompt as a fallback. For E2, the objective is to distinguish who operates a route from who owns the vehicles. The ranker selects the objective before DeepSeek phrases it.
+Start with the six source records. E1 and S2 currently cite report tables. Leave unverified codes and routing rules unknown until the questionnaire confirms them. Keep missing responses separate from neutral answers.
 
-## Source catalogue checks
+Survey routing follows fixed rules, such as the branch on [BSA 42, page 18](https://natcen.ac.uk/sites/default/files/2025-07/BSA%2042%20Full%20Questionnaire.pdf#page=18). PoliMirror defines [conversational intents](chatbot-architecture.md#what-the-chatbot-listens-for) separately and selects follow-ups based on the user’s reasoning.
 
-For each item, distinguish a verified absence of routing from an unknown rule. Preserve the source’s own option codes and conditions. Link each adaptation to its source record. A project-authored opener can stand alone if marked unscored.
-
-- **Lock the edition.** E1 and S2 currently have report locators. Confirm questionnaire identifiers and codebooks before importing numerical response codes. E1 compares income shares, whereas Table 7 asks about current tax levels.
-- **Preserve direction.** WVS Q107 runs from private to government ownership, Q108 from government to individual responsibility. Q198 runs from allowing to rejecting the power. Keep missing responses outside the scale. Never convert raw option numbers directly to compass coordinates.
-- **Exclude misleading matches.** [WVS Q211, p. 15](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=15) asks about personal participation in demonstrations. It cannot answer whether someone supports other people's right to assemble.
-- **Check reuse.** Review [NatCen’s terms](https://natcen.ac.uk/terms-use) and [WVS data conditions](https://www.worldvaluessurvey.org/web/wvs-timeseries) for the intended use. Dataset access alone does not establish permission to republish item text. Keep the public inventory limited to references, concepts and original prompts pending review.
-
-## Pilot before scoring
-
-Have reviewers check the source mappings and ask consenting participants how they understood each prompt. Test mixed intents, corrections and unsupported inferences before expanding the bank.
+The public catalogue uses references and original prompts. Check [NatCen’s terms](https://natcen.ac.uk/terms-use) and [WVS data conditions](https://www.worldvaluessurvey.org/web/wvs-timeseries) before reproducing survey materials.

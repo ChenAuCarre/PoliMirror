@@ -28,3 +28,7 @@ Two people might agree that taxes should fund public transport and disagree abou
 > **PoliMirror** — Would you apply the same principle to other public services, like childcare?
 
 You can answer in your own words, ask for clarification or change your mind. At the end of the conversation, PoliMirror maps your views on the Political Compass and explains how your answers shaped your political profile.
+
+## How it works
+
+Follow a [complete sample conversation](docs/example-conversation.md) or explore the [chatbot architecture](docs/chatbot-architecture.md) to see how PoliMirror chooses follow-ups and explains a result. The [project architecture](docs/architecture.md) covers the technical design.

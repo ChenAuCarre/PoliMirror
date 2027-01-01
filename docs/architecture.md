@@ -1,6 +1,6 @@
-# PoliMirror architecture
+# PoliMirror project architecture
 
-This design describes the planned first release. See the [sample conversation](example-conversation.md) for the user experience.
+This design describes the planned first release. See the [chatbot architecture](chatbot-architecture.md) for how a reply becomes a follow-up question or a political profile.
 
 ## High-level architecture
 
@@ -25,7 +25,7 @@ The backend loads the versioned question bank and scoring rubric at startup. Con
 | Visualization | Inline SVG | Add a marker to a copy of the project compass |
 | HTTP interface | Python, FastAPI, Pydantic | Validate requests, responses and model output |
 | Conversation logic | Python modules | Manage turns, rank questions and evaluate evidence |
-| Language understanding | DeepSeek Flash | Extract intent, policy stances, reasons and conditions in one request |
+| Language understanding | DeepSeek Flash | Interpret replies and phrase selected follow-ups |
 | Storage | Process memory and versioned JSON files | Separate temporary sessions from reusable questions and rules |
 | Tests | pytest with stubbed interpretations | Replay turns and exercise failure paths without network calls |
 | Deployment | Docker, Uvicorn | Serve the built frontend and backend from one origin with a single worker |
@@ -34,7 +34,7 @@ The backend loads the versioned question bank and scoring rubric at startup. Con
 
 The inference module sends DeepSeek the current question, the user’s reply and any earlier messages needed to understand it. DeepSeek returns the user’s intent and any positions, reasons or conditions they expressed. The module handles the prompt, credentials and response validation.
 
-Each turn uses one [DeepSeek Flash](https://api-docs.deepseek.com/quick_start/pricing/) request with [thinking disabled](https://api-docs.deepseek.com/guides/thinking_mode) and [JSON output](https://api-docs.deepseek.com/guides/json_mode).
+Interpreting a reply takes one request. A follow-up that needs personalized wording uses a second request after ranking. Stored questions require no generation. Both operations use a [DeepSeek Flash](https://api-docs.deepseek.com/quick_start/pricing/) request with [thinking disabled](https://api-docs.deepseek.com/guides/thinking_mode) and [JSON output](https://api-docs.deepseek.com/guides/json_mode).
 
 ```json
 {
@@ -44,7 +44,7 @@ Each turn uses one [DeepSeek Flash](https://api-docs.deepseek.com/quick_start/pr
 }
 ```
 
-The prompt specifies the expected JSON structure. Pydantic validates the returned intents and claims. The dialogue manager checks evidence references against the session before accepting any changes.
+The prompt specifies the expected JSON structure. Pydantic validates the expected response for each operation, either intents and claims or a question. The dialogue manager checks evidence references against the session before accepting any changes.
 
 ## Conversation lifecycle
 
@@ -65,7 +65,7 @@ sequenceDiagram
         UI->>DM: Submit turn
         DM->>AI: Interpret reply in context
         AI-->>DM: Intents and candidate claims
-        alt Clarification only
+        alt Clarification, explanation or uncertainty alone
             DM-->>UI: Explain and resume current question
         else Valid answer, revision, skip or finish
             DM->>DM: Apply changes to active evidence
@@ -73,8 +73,12 @@ sequenceDiagram
             S-->>DM: Evidence, gaps and available scores
             alt Continue
                 DM->>Q: Select next question using gaps
-                Q-->>DM: Follow-up or new topic
-                DM-->>UI: Next question
+                Q-->>DM: Stored question, objective or no candidate
+                opt Objective requires wording
+                    DM->>AI: Phrase selected follow-up
+                    AI-->>DM: Question
+                end
+                DM-->>UI: Next question or summary if no candidate remains
             else Finish
                 DM-->>UI: Profile or explanation of missing evidence
             end
@@ -96,20 +100,6 @@ The proposed endpoints use JSON. The backend binds each conversation to an opaqu
 
 The client sends only the turn ID and text. While the conversation is active, the profile is empty. On completion the backend returns an explanation with either a compass position or the evidence gaps that prevent one.
 
-## Evidence and question selection
-
-Each question record describes its ID, wording, topic, intended concept, source reference and permitted follow-ups. A separate rubric maps supported concepts to an axis and defines how to combine evidence. The [survey review](survey-review.md) explains why some topics have only a partial match to published survey items.
-
-Each interpreted claim records a policy target, stance, supporting turn and passage, plus any reason, condition or earlier claim it revises. Quoted passages must appear in the user’s messages and revised claims must belong to this session.
-
-| Situation from the sample | Evidence update | Dialogue action |
-| --- | --- | --- |
-| The user asks whether taxes would rise | None | Explain the funding trade-off and return to the topic |
-| The user wants more night buses | Record a service preference. Funding remains unknown. | Ask why late service matters, then who should pay |
-| The user permits emergency access to travel records | Qualify the prior approval rule. Preserve the separate objection to bulk access. | Clarify when the exception applies |
-
-The ranker first considers questions that resolve ambiguity in an existing claim. Otherwise it favors questions that address gaps across the two axes while remaining relevant to the conversation. It excludes skipped and already resolved questions. If no useful candidate remains, the manager finishes with the available evidence.
-
 ## Scoring and visualization
 
 Every assessment uses the active claims and a pinned rubric version. Repeated claims contribute once. Corrections replace or qualify earlier evidence before recalculation. A missing position remains unknown. Opposing views may coexist and should appear in the explanation.
@@ -130,8 +120,9 @@ One Uvicorn worker serves the Vite build and JSON endpoints in a single containe
 | Event | Expected behavior |
 | --- | --- |
 | A request is retried | Return the stored response for the same turn ID and text. Reject reuse with different text. |
-| Model output is malformed or references unknown evidence | Discard the proposed changes, preserve the current question and offer a retry. |
-| DeepSeek times out | Leave the turn uncommitted. The client can retry with the same ID. |
+| Interpretation is malformed or references unknown evidence | Discard the proposed changes, preserve the current question and offer a retry. |
+| Interpretation times out | Leave the turn uncommitted. The client can retry with the same ID. |
+| Follow-up generation fails | Use the reviewed fallback question for the objective. Preserve the accepted answer. |
 | The session expires or the process restarts | Explain that the conversation has expired and offer a fresh session. |
 
 Before using real replies, review DeepSeek’s retention terms. Tell users before they type that DeepSeek processes their messages. Send only relevant context, exclude replies and profiles from logs, and clear local sessions on deletion or expiry.

@@ -1,6 +1,6 @@
 # Candidate survey sources for PoliMirror
 
-**Preliminary review.** British Social Attitudes (BSA) and the World Values Survey (WVS) are candidates. Neither has been selected. This review covers published questionnaires and methods only. No respondent data was imported. The proposal excludes synthetic training and evaluation datasets.
+**Preliminary review.** British Social Attitudes (BSA) and the World Values Survey (WVS) are candidates. Neither has been selected. This review covers published questionnaires and methods only. No respondent data was imported. The project excludes synthetic training and evaluation datasets. See how [question adaptation and runtime generation](chatbot-architecture.md#where-questions-come-from) fit into the design.
 
 ## What can each source contribute?
 

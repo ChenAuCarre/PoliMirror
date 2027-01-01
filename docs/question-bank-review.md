@@ -41,19 +41,7 @@ The transcript alone leaves ownership and notification open. Its illustrated dot
 | Turn interpretation | Intents, target, stance, reason, conditions, supporting passage and ID of any revised claim | Produce at runtime from the user's reply and relevant context. |
 | Scoring rule | Eligible evidence, direction, weight and minimum coverage | Review separately. No values are assigned in this pilot. |
 
-The two surveys provide topics and structured response options. They do not label conversational intents. Keep the following shared vocabulary in the dialogue module so every question supports the same actions.
-
-| Intent | Expected behavior |
-| --- | --- |
-| `answer` | Extract each explicit claim with its scope and supporting words. |
-| `clarify` | Explain a term or assumption and resume the pending question. |
-| `explain_question` | Explain why the topic matters without implying a preferred answer. |
-| `uncertain` | Preserve uncertainty and offer clarification or a skip. |
-| `revise` | Update the referenced claim. Ask which claim if the reference is ambiguous. |
-| `skip` | Move on without adding evidence for the skipped question. |
-| `finish` | End questioning and explain any gaps. |
-
-Allow multiple intents per reply. A clarification can accompany an answer. Only explicit claims contribute evidence. Conditional support is a stance with a condition. Uncertainty, refusal and an explicitly neutral position must remain distinct.
+The surveys supply response options and some fixed question sequences. PoliMirror defines the [shared conversational intents](chatbot-architecture.md#what-the-chatbot-listens-for) once for all questions. Give each trigger a reviewed follow-up prompt. If it also has an objective for personalized wording, keep the prompt as a fallback. For E2, the objective is to distinguish who operates a route from who owns the vehicles. The ranker selects the objective before DeepSeek phrases it.
 
 ## Checks before extraction
 

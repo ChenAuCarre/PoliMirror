@@ -1,6 +1,6 @@
 # PoliMirror question bank
 
-The [JSON bank](../data/question-bank.json) contains 16 open questions, each with a conditional follow-up. The six examples from the initial design retain their IDs. The other ten extend coverage beyond those examples. The [sample conversation](example-conversation.md) starts with an unscored invitation about fares, outside the bank.
+The [question bank](../data/question-bank.json) contains eight economic questions (E1–E8) and eight social questions (S1–S8). Each question is open-ended and includes a conditional follow-up. The unscored opening question about fares in the [sample conversation](example-conversation.md) is separate from the bank.
 
 ## What the bank covers
 

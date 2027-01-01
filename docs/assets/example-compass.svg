@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="832" height="896" viewBox="-16 -16 832 896" role="img" aria-labelledby="title description">
+  <title id="title">Example position on the Political Compass</title>
+  <desc id="description">Economic left to right on the horizontal axis. Authoritarian at the top and libertarian at the bottom. A dot marks a position slightly left of center and farther toward libertarian.</desc>
+  <rect x="-16" y="-16" width="832" height="896" fill="#fff"/>
+  <g transform="translate(400 432)">
+    <path fill="#f8baba" d="M-370-370H0V0H-370Z"/>
+    <path fill="#91d9f5" d="M0-370H370V0H0Z"/>
+    <path fill="#c6e5bb" d="M-370 0H0V370H-370Z"/>
+    <path fill="#faf6a8" d="M0 0H370V370H0Z"/>
+    <rect x="-370" y="-370" width="740" height="740" fill="none" stroke="#ccc" stroke-width="2"/>
+    <path d="M-380 0H380M0-380V380" stroke="#000" stroke-width="3"/>
+    <path d="M0-394L13-358Q0-365-13-358Z M0 394L13 358Q0 365-13 358Z M-394 0L-358-13Q-365 0-358 13Z M394 0L358-13Q365 0 358 13Z"/>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="29" text-anchor="middle">
+      <g fill="#111">
+        <text y="-401">Authoritarian</text>
+        <text y="423">Libertarian</text>
+        <text x="-354" y="-15" text-anchor="start">Economic<tspan x="-354" dy="46">Left</tspan></text>
+        <text x="354" y="-15" text-anchor="end">Economic<tspan x="354" dy="46">Right</tspan></text>
+      </g>
+      <text x="-185" y="-195" fill="#a83138">Authoritarian<tspan x="-185" dy="36">Left</tspan></text>
+      <text x="185" y="-195" fill="#006788">Authoritarian<tspan x="185" dy="36">Right</tspan></text>
+      <text x="-185" y="175" fill="#226e36">Libertarian<tspan x="-185" dy="36">Left</tspan></text>
+      <text x="185" y="175" fill="#746300">Libertarian<tspan x="185" dy="36">Right</tspan></text>
+    </g>
+    <circle cx="-76" cy="133" r="15" fill="#111" stroke="#fff" stroke-width="5"/>
+  </g>
+</svg>

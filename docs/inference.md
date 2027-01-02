@@ -42,4 +42,4 @@ The dialogue manager delivers a `stored` prompt directly from the bank. It recor
 
 Check the whole result before applying changes. Reject unknown fields, unsupported intents, invalid or duplicate measurement IDs, out-of-range positions and evidence absent from the user’s messages. An ambiguous clarification needs a known ID and a nonempty detail. A generated follow-up needs a nonempty question.
 
-On failure, identify which operation failed so the dialogue manager can [retry that step](api.md#error-handling-and-retry).
+On failure, identify which operation failed. When the user selects **Retry**, the dialogue manager repeats only that operation, preserving the reply and any successful interpretation so the same measurements are applied only once.

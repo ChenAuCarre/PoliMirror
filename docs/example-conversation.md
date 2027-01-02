@@ -46,9 +46,9 @@
 
 **You** — A credible threat to hurt someone, and only if there’s no way to make the meeting safe. Let’s stop here. Where would you put me?
 
-**Polymera** — My best estimate is **libertarian left**, with a clearer picture of your views on civil liberties than on the economy. I’d call that placement **provisional**.
+**Polymera** — I’d place you in the **libertarian left** quadrant. That’s **provisional**. We haven’t talked about how you balance equal pay with rewards for extra effort, or how much power a national leader should have.
 
-<img src="./assets/example-compass.svg" width="460" alt="Provisional position in the lower-left quadrant, slightly left of the economic center and farther down toward libertarian.">
+<img src="./assets/example-compass.svg" width="460" alt="Provisional position in the lower-left quadrant, at −0.83 on economics and −0.50 on the social axis.">
 
 On economics, you’d raise rent support even if taxes had to rise, and you’d ask higher earners to pay a higher rate on their extra income. That’s what points me left. You also see a place for competition. You’d let companies bid to run the buses while the city keeps the vehicles so service can continue when contracts change.
 
@@ -58,4 +58,4 @@ I’m less sure where you’d draw the economic line. You explained why city own
 
 ---
 
-The [question bank](question-bank-review.md) supplies the opening question and the follow-ups on vehicle ownership (E2), tax rates (E1), notification (S1) and cancellation (S2). Polymera adapts E3 and E5 to rent support. The user’s reply about funding leads straight to E1’s follow-up. The plotted point illustrates the provisional placement.
+The [question bank](question-bank-review.md) supplies the opening question and the follow-ups on vehicle ownership (E2), tax rates (E1), notification (S1) and cancellation (S2). Polymera adapts E3 and E5 to rent support. The user’s reply about funding leads straight to E1’s follow-up. The [score](scoring.md) uses E1 = 4, E2 = 5 for the vehicles, E5 = 3, S1 = 2 and S2 = 1. E3 stays open because temporary rent support leaves the balance of responsibility unclear. These measurements cover three economic topics and two social topics.

@@ -26,10 +26,13 @@ class QuestionBankTests(unittest.TestCase):
             self.assertEqual(actual, Counter(topics * 2))
 
     def test_question_fields(self):
-        fields = {"id", "axis", "topic", "prompt", "follow_up", "interpretation_limit"}
+        fields = {
+            "id", "axis", "topic", "prompt", "follow_up", "interpretation_limit", "direction"
+        }
         for q in QUESTIONS:
             with self.subTest(question=q["id"]):
                 self.assertEqual(set(q), fields)
+                self.assertIn(q["direction"], (-1, 1))
                 follow_up = q["follow_up"]
                 self.assertEqual(set(follow_up), {"trigger", "prompt"})
                 self.assertTrue(follow_up["trigger"].strip())

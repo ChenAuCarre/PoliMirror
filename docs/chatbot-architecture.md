@@ -61,7 +61,7 @@ If no single position fits, Polymera keeps the user’s words and leaves the pos
 
 ## How the chatbot explains the result
 
-Polymera counts each distinct position once and explains which answers shaped the profile.
+Polymera gives each measured question equal weight on its axis. It stops automatically when all four topics on each axis have at least one measured answer. The [scoring rules](scoring.md) explain how the answers shape the coordinates.
 
 | Evidence at the end | What the user sees |
 | --- | --- |

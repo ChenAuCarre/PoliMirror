@@ -18,6 +18,8 @@ flowchart TB
 
 The demo runs as one Python application. It matches the [question bank](../data/question-bank.json) to the [measurement scales](../data/measurement-scales.json) by question ID and keeps each conversation in memory until it ends, expires or the server restarts.
 
+The scoring engine determines when there is enough evidence to place a user on the compass. The threshold remains open.
+
 ## Technology stack
 
 | Area | Tools | Purpose |
@@ -64,15 +66,3 @@ Wait for the user to select **Retry**, then repeat only the failed request. The 
 ### Data handling
 
 Keep `DEEPSEEK_API_KEY` on the server. Before collecting real replies, review DeepSeek’s retention terms and tell users what is sent. Send only relevant context and keep replies and profiles out of logs.
-
-## Demo checks
-
-- Replay the [sample conversation](example-conversation.md). Check that asking about taxes adds no stance, a correction updates the earlier answer and the final answer counts before the chatbot honors the request to finish.
-- Verify that repeated answers add no weight.
-- Check that a matching trigger uses the stored follow-up, an unmatched ambiguity prompts a second model request, and a clear answer needs neither.
-- Simulate interpretation and phrasing failures separately. Verify that the error appears and no substitute question or automatic retry follows. Select **Retry** and check that only the failed step runs again and the reply counts once.
-- Check the marker in all four quadrants. For coordinates from −1 to +1, use `cx = 370 × economic` and `cy = −370 × social` inside the SVG’s centered group.
-
-Test all three [profile outcomes](chatbot-architecture.md#how-the-chatbot-explains-the-result). Verify that sufficient evidence ends the conversation immediately. For limited or missing evidence, test both a user request to finish and exhaustion of useful questions.
-
-The threshold for sufficient evidence remains open.

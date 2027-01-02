@@ -1,15 +1,8 @@
 """Equal-weight compass scores for one conversation."""
 
-import json
 from dataclasses import dataclass
-from pathlib import Path
 
-
-_DATA = Path(__file__).resolve().parent / "data"
-_QUESTIONS = {
-    q["id"]: q for q in json.loads((_DATA / "question-bank.json").read_text(encoding="utf-8"))
-}
-_SCALES = json.loads((_DATA / "measurement-scales.json").read_text(encoding="utf-8"))
+from question_bank import QUESTIONS, SCALES
 
 
 @dataclass(frozen=True)
@@ -31,12 +24,12 @@ class ScoringEngine:
 
     def update(self, question_id: str, position: int | None) -> None:
         """Replace one measurement. An explicit None withdraws it."""
-        if question_id not in _QUESTIONS:
+        if question_id not in QUESTIONS:
             raise ValueError(f"Unknown question: {question_id}")
         if position is None:
             self._positions.pop(question_id, None)
             return
-        if type(position) is not int or str(position) not in _SCALES[question_id]:
+        if type(position) is not int or str(position) not in SCALES[question_id]:
             raise ValueError(f"Invalid position for {question_id}: {position!r}")
         self._positions[question_id] = position
 
@@ -44,7 +37,7 @@ class ScoringEngine:
         topics = set()
         covered = set()
         scores = []
-        for question_id, question in _QUESTIONS.items():
+        for question_id, question in QUESTIONS.items():
             if question["axis"] != axis:
                 continue
             topics.add(question["topic"])
@@ -53,7 +46,7 @@ class ScoringEngine:
 
             covered.add(question["topic"])
             position = self._positions[question_id]
-            size = len(_SCALES[question_id])
+            size = len(SCALES[question_id])
             normalized = 2 * (position - 1) / (size - 1) - 1
             scores.append(question["direction"] * normalized)
 

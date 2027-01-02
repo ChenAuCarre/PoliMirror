@@ -31,3 +31,4 @@ Two people might agree that taxes should fund public transport and disagree abou
 - [Project architecture and technology stack](docs/architecture.md)
 - [Question bank, measurement scales and survey sources](docs/question-bank-review.md)
 - [Scoring and evidence coverage](docs/scoring.md)
+- [Question ranking and follow-ups](docs/question-ranker.md)

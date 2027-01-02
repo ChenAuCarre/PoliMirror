@@ -14,7 +14,7 @@ If one axis has no candidates, use the other. The ranker reads topic coverage on
 
 ## Clarifying an answer
 
-A [follow-up](chatbot-architecture.md#how-the-chatbot-chooses-a-follow-up) takes priority over a new question. The inference service interprets the combined exchange and supplies a `Clarification` for the relevant question ID, which can differ from the last question asked.
+A [follow-up](chatbot-architecture.md#how-the-chatbot-chooses-a-follow-up) takes priority over a new question. The [inference service](inference.md#clarification) interprets the combined exchange and supplies a `Clarification` for the relevant question ID, which can differ from the last question asked.
 
 | Status | Action |
 | --- | --- |
@@ -24,7 +24,7 @@ A [follow-up](chatbot-architecture.md#how-the-chatbot-chooses-a-follow-up) takes
 
 The first clarification needs a specific `detail`. Each subsequent one also requires `made_progress`, meaning the reply added relevant information. The inference service flags equivalent or unresolvable ambiguities as `unresolved`. The ranker also rejects a repeated detail, a repeated stored prompt or a fourth follow-up for the same ID.
 
-When `trigger_matches` is true, the ranker returns the stored prompt. Otherwise it returns the missing detail for [personalized phrasing](architecture.md#deepseek-integration). Both kinds count toward the same limit.
+For an eligible follow-up, the ranker returns a `stored` selection with the bank prompt when `trigger_matches` is true. Otherwise it returns a `personalized` selection with `prompt=None` and the missing detail for [personalized phrasing](inference.md#generate-a-personalized-follow-up). Both kinds count toward the same limit.
 
 ## Session integration
 

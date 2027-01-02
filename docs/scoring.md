@@ -4,7 +4,7 @@ The [scoring engine](../scoring.py) calculates each axis independently. Every me
 
 ## From a position to a coordinate
 
-For position $p$ on a [scale](../data/measurement-scales.json) with $k$ positions, the question’s contribution is
+For position $p$ on a [scale](measurement-scales.md) with $k$ positions, the question’s contribution is
 
 $$
 s = d \left( \frac{2(p-1)}{k-1} - 1 \right)
@@ -36,6 +36,6 @@ An axis has sufficient evidence when each of its [four topics](question-bank-rev
 
 ## Using the engine
 
-Create one `ScoringEngine` per conversation. Call `update(question_id, position)` for each measurement. A correction replaces the previous position. Pass `None` to withdraw a measurement. A skip needs no update. The dialogue manager retains the supporting words and conditions.
+Create one `ScoringEngine` per conversation. Call `update(question_id, position)` for each measurement. A correction replaces the previous position. Pass `None` to withdraw a measurement. An omitted question keeps its previous position. Skips and ambiguous replies need no update. Unknown IDs and invalid positions raise `ValueError`. The dialogue manager retains the supporting words and conditions.
 
 After applying the whole reply, call `assess()`. Pass `finish_requested=True` when the user asks to stop or `questions_remaining=False` when the ranker runs out of useful questions. Each axis reports its coordinate and missing topics. The profile is `None` while the conversation continues, then `estimated`, `provisional` or `partial`.

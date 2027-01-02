@@ -31,20 +31,11 @@ The JSON file is a list of questions. Each has seven fields.
 
 In the [sample conversation](example-conversation.md), the user wants private companies to bid for bus routes. E2’s follow-up asks who should own the vehicles. The user chooses the city and leaves depot ownership open.
 
-## Measuring an answer
+## Using the bank
 
-The [PoliMirror scales](../data/measurement-scales.json) use the same IDs as the question bank. Each number identifies a description within one question. For example, E1 position 3 means the same tax percentage for everyone. E5 position 3 means accepting higher taxes to increase benefits.
+[`question_bank.py`](../question_bank.py) indexes entries by ID in `QUESTIONS` and loads the corresponding [measurement scales](measurement-scales.md) into `SCALES`. Each question has exactly one scale.
 
-| Positions | Questions | How to choose |
-| --- | --- | --- |
-| 1–5 | E1, E2, E3, E4, E6, E7, S5 | Use the endpoints when the user explicitly describes the full extent or strength in the label. |
-| 1–3 | E5, E8, S1, S2, S3, S4, S6, S7, S8 | Read the middle description carefully. It can express a specific condition, such as restricting moral censorship to minors in S4. |
-
-Use the [initial reply and follow-ups together](chatbot-architecture.md#how-the-chatbot-measures-an-answer). Choose a midpoint only when the user expresses that position. If the exchange leaves the choice unresolved, use `null`.
-
-S8 adapts Q235 to ask which major policy decisions require prior legislative approval. The three positions cover all decisions, selected kinds of decisions, or none. A requirement to consult legislators or report to them afterward leaves prior approval open. The original survey also asks about elections.
-
-Run `python3 -B -m unittest discover -s tests` from the repository root to check the bank, scales, scoring engine and ranker offline.
+The [inference service](inference.md) uses the prompt and interpretation limit to match the user’s words to a position. It checks the stored trigger against any missing detail. The ranker chooses which prompt to deliver.
 
 ## Survey sources and measurement scales
 

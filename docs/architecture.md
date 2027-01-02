@@ -16,7 +16,7 @@ flowchart TB
     Inference <--> Model["DeepSeek Flash"]
 ```
 
-The demo runs as one Python application. It matches the [question bank](../data/question-bank.json) to the [measurement scales](../data/measurement-scales.json) by question ID and keeps each conversation in memory until it ends, expires or the server restarts.
+The demo runs as one Python application. It matches the [question bank](question-bank-review.md) to the [measurement scales](measurement-scales.md) by question ID and keeps each conversation in memory until it ends, expires or the server restarts.
 
 The dialogue manager keeps one [scoring engine](scoring.md) and [question ranker](question-ranker.md) per session. It applies the turn’s measurements before checking coverage and selecting the [profile outcome](chatbot-architecture.md#how-the-chatbot-explains-the-result).
 
@@ -42,20 +42,20 @@ The browser sends JSON and uses a session cookie to keep track of the conversati
 
 ## DeepSeek integration
 
-The inference module uses [`deepseek-flash`](https://api-docs.deepseek.com/quick_start/pricing/) with [thinking disabled](https://api-docs.deepseek.com/guides/thinking_mode) and [JSON output](https://api-docs.deepseek.com/guides/json_mode). The first request interprets the reply using the relevant exchange, prompt, interpretation limit and scale descriptions.
+The [inference service](inference.md) sends all 16 question descriptions with each reply so it can recognize answers across topics. [DeepSeek Flash](https://api-docs.deepseek.com/quick_start/pricing/) supports JSON output and costs less per input and output token than Pro. Disabling thinking avoids generating a separate reasoning trace for each turn.
 
-The interpretation includes the [clarification status](question-ranker.md#clarifying-an-answer), missing detail, progress and stored trigger match. The ranker selects a stored follow-up, requests personalized phrasing or moves on. Only personalized phrasing requires a second model request. See the [follow-up flowchart](chatbot-architecture.md#how-the-chatbot-chooses-a-follow-up).
-
-### Measurement format
-
-A follow-up or correction updates the existing [measurement](chatbot-architecture.md#how-the-chatbot-measures-an-answer) for that question.
-
-| Field | Validation |
+| [Chat completions](https://api-docs.deepseek.com/api/create-chat-completion) setting | Value |
 | --- | --- |
-| `question_id` | Matches the question being measured. |
-| `position` | An integer on that question’s scale, or `null` if no single position fits. |
-| `evidence` | The user’s supporting words, or `null` if they expressed no stance. |
-| `conditions` | Optional text describing any limits or exceptions the user stated. |
+| Request | `POST https://api.deepseek.com/chat/completions` |
+| Authorization | Bearer token from `DEEPSEEK_API_KEY` |
+| Model | `deepseek-flash` |
+| [`thinking`](https://api-docs.deepseek.com/guides/thinking_mode) | `{"type":"disabled"}` |
+| [`response_format`](https://api-docs.deepseek.com/guides/json_mode) | `{"type":"json_object"}` |
+| `stream` | `false` |
+
+Send one request per reply. Only a personalized follow-up requires a second request. Each operation has a system prompt that specifies JSON and shows the expected object. Pass the exchange separately as user data. For a personalized follow-up, extract the `question` string from the response.
+
+Use a shared asynchronous HTTP client with a timeout. Accept only complete responses with `finish_reason` set to `stop` and nonblank content. Validate the JSON with Pydantic against the [operation’s contract](inference.md#validation).
 
 ### Error handling and retry
 

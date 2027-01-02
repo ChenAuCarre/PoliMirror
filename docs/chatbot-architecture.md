@@ -47,7 +47,7 @@ flowchart TD
     Need -->|No| Move[Leave the position open and move on]
     Need -->|Yes| Match{Does the stored trigger match?}
     Match -->|Yes| Stored[Ranker selects the stored prompt from the question bank]
-    Match -->|No| Personal[DeepSeek writes a question about the missing detail]
+    Match -->|No| Personal[Inference service writes a question about the missing detail]
     Stored --> Ask[Polymera asks the follow-up]
     Personal --> Ask
 ```
@@ -58,7 +58,7 @@ If the user remains unsure, Polymera offers help or a skip. When moving on, it f
 
 ## How the chatbot measures an answer
 
-Polymera considers the initial answer and its follow-ups together. It uses the user’s words to choose one [position](question-bank-review.md#measuring-an-answer) and keeps any conditions or exceptions. A correction replaces the earlier position.
+Polymera considers the initial answer and its follow-ups together. It uses the user’s words to choose one [position](measurement-scales.md) and keeps any conditions or exceptions. A correction replaces the earlier position.
 
 If no single position fits, Polymera keeps the user’s words and leaves the position open.
 

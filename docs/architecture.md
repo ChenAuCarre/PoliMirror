@@ -1,8 +1,6 @@
-# PoliMirror project architecture
+# Architecture overview
 
-The dialogue manager coordinates question selection, reply interpretation and assessment. The [conversation flow](chatbot-architecture.md#conversation-flow) shows how these steps fit together.
-
-## High-level architecture
+The Vue 3 frontend displays the conversation and the political compass. It exchanges messages with the Python backend through the FastAPI HTTP interface. The dialogue manager coordinates each turn and delegates language tasks to the inference service, which calls DeepSeek Flash.
 
 ```mermaid
 flowchart TB
@@ -16,53 +14,18 @@ flowchart TB
     Inference <--> Model["DeepSeek Flash"]
 ```
 
-The demo runs as one Python application. It matches the [question bank](../data/question-bank.json) to the [measurement scales](../data/measurement-scales.json) by question ID and keeps each conversation in memory until it ends, expires or the server restarts.
+## Conversation flow
 
-The dialogue manager keeps one [scoring engine](scoring.md) and [question ranker](question-ranker.md) per session. It applies the turn’s measurements before checking coverage and selecting the [profile outcome](chatbot-architecture.md#how-the-chatbot-explains-the-result).
+The dialogue manager starts each session with a welcome message and a question that the ranker selects at random from the question bank.
 
-## Technology stack
-
-| Area | Tools | Purpose |
-| --- | --- | --- |
-| Browser | React, TypeScript, Vite, Tailwind CSS | Display the chat and mark the [compass SVG](../assets/political-compass.svg) |
-| Backend | FastAPI, Pydantic | Handle messages and validate model responses |
-| Inference | DeepSeek Flash | Interpret replies and phrase follow-ups |
-| Testing | Python unittest | Check the bank, scales, scoring engine and ranker |
-| Demo | Docker, Uvicorn | Serve the built frontend and backend together |
-
-## HTTP interface
-
-The browser sends JSON and uses a session cookie to keep track of the conversation.
-
-| Request | What happens |
+| Stage | Data flow |
 | --- | --- |
-| `POST /api/sessions` | Shuffle the bank once and select the first question. Return the welcome and the question as separate messages. |
-| `POST /api/turns` | Accept a reply and return the next message, the final profile or an error if inference fails. |
-| `DELETE /api/sessions/current` | Clear the conversation. |
+| Interpretation | The inference service reads the reply in context, identifies the user’s intents and matches expressed views to question-specific scales. It returns any supported measurements and flags details that need clarification. |
+| Assessment | The dialogue manager sends the scoring engine each question ID and its inferred position or withdrawal. The engine updates the coordinates and topic coverage. The dialogue manager retains the user’s words and conditions to explain the result. |
+| Question selection | When another question is needed, the ranker uses topic coverage, question history and clarification status to select a new question or a follow-up. The bank supplies stored prompts. The inference service writes personalized follow-ups. |
 
-## DeepSeek integration
+The conversation ends when coverage is sufficient, the user asks to finish or the ranker runs out of useful questions. The frontend displays the result and plots a point when both axes have a coordinate.
 
-The inference module uses [`deepseek-flash`](https://api-docs.deepseek.com/quick_start/pricing/) with [thinking disabled](https://api-docs.deepseek.com/guides/thinking_mode) and [JSON output](https://api-docs.deepseek.com/guides/json_mode). The first request interprets the reply using the relevant exchange, prompt, interpretation limit and scale descriptions.
+## Session state
 
-The interpretation includes the [clarification status](question-ranker.md#clarifying-an-answer), missing detail, progress and stored trigger match. The ranker selects a stored follow-up, requests personalized phrasing or moves on. Only personalized phrasing requires a second model request. See the [follow-up flowchart](chatbot-architecture.md#how-the-chatbot-chooses-a-follow-up).
-
-### Measurement format
-
-A follow-up or correction updates the existing [measurement](chatbot-architecture.md#how-the-chatbot-measures-an-answer) for that question.
-
-| Field | Validation |
-| --- | --- |
-| `question_id` | Matches the question being measured. |
-| `position` | An integer on that question’s scale, or `null` if no single position fits. |
-| `evidence` | The user’s supporting words, or `null` if they expressed no stance. |
-| `conditions` | Optional text describing any limits or exceptions the user stated. |
-
-### Error handling and retry
-
-If interpretation or follow-up phrasing fails, preserve the pending turn and show “I couldn’t process your message. Please select **Retry** to try again.”
-
-Wait for the user to select **Retry**, then repeat only the failed request. The user’s reply stays available. If interpretation succeeded, reuse it without scoring the reply again.
-
-### Data handling
-
-Keep `DEEPSEEK_API_KEY` on the server. Before collecting real replies, review DeepSeek’s retention terms and tell users what is sent. Send only relevant context and keep replies and profiles out of logs.
+Each session has its own conversation history, pending turn, ranker and scoring engine. The backend keeps this state in memory until the session ends, expires or the server restarts. The inference service is stateless.

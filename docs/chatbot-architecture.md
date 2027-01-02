@@ -1,6 +1,6 @@
 # How the PoliMirror chatbot works
 
-Polymera welcomes the user and opens with a randomly selected question from the [question bank](question-bank-review.md). The [ranker](question-ranker.md) favors the axis with less topic coverage and switches axes on ties.
+Polymera welcomes the user and asks an opening question. The [question ranker](question-ranker.md) selects each subsequent question or follow-up.
 
 ## Conversation flow
 
@@ -9,18 +9,18 @@ flowchart TD
     Welcome([Welcome the user]) --> Select[Select a question from the bank]
     Select --> Ask[Ask the question]
     Ask --> Reply[/User replies/]
-    Reply --> Intent{User intent?}
-    Intent -->|answer| Clear{Can the answer be measured?}
+    Reply --> Interpret[Identify intents and infer measurements]
+    Interpret --> Update[Apply any measurements and withdrawals]
+    Update --> Stop{Finish requested or enough evidence?}
+    Stop -->|finish or sufficient evidence| Profile([Explain the profile])
+    Stop -->|No| Intent{How should Polymera respond?}
     Intent -->|help| Help[Offer help and resume]
     Intent -->|skip| Select
-    Intent -->|finish| Profile([Explain the profile])
-    Clear -->|Yes| Update[Record or revise the position]
-    Clear -->|Needs clarification| Follow[Ask a follow-up]
-    Clear -->|Unresolved| Select
+    Intent -->|answer| Clarify{Eligible follow-up?}
+    Clarify -->|Yes| Follow[Ask the follow-up]
+    Clarify -->|No| Select
     Follow --> Reply
     Help --> Reply
-    Update -->|Enough evidence or finish requested| Profile
-    Update -->|Need more evidence| Select
     Select -->|No useful questions left| Profile
 ```
 
@@ -37,30 +37,11 @@ Polymera recognizes four intents. For an answer, it also checks whether the user
 
 A reply can express several intents. If the user corrects an answer and asks to finish, Polymera applies the correction before showing the profile.
 
-## How the chatbot chooses a follow-up
-
-Polymera asks up to three follow-ups per question. Each one addresses a distinct detail that could change the measurement. After the first follow-up, Polymera continues only if the reply adds relevant information.
-
-```mermaid
-flowchart TD
-    Need{Can another question resolve a new detail within the limit?}
-    Need -->|No| Move[Leave the position open and move on]
-    Need -->|Yes| Match{Does the stored trigger match?}
-    Match -->|Yes| Stored[Ranker selects the stored prompt from the question bank]
-    Match -->|No| Personal[DeepSeek writes a question about the missing detail]
-    Stored --> Ask[Polymera asks the follow-up]
-    Personal --> Ask
-```
-
-A reply can trigger a follow-up from another topic. In the [sample conversation](example-conversation.md), a comment about funding benefits leads to E1’s follow-up on tax rates.
-
-If the user remains unsure, Polymera offers help or a skip. When moving on, it favors topics that have received less attention and avoids skipped or answered questions.
-
 ## How the chatbot measures an answer
 
-Polymera considers the initial answer and its follow-ups together. It uses the user’s words to choose one [position](question-bank-review.md#measuring-an-answer) and keeps any conditions or exceptions. A correction replaces the earlier position.
+Polymera considers the initial reply and its follow-ups together. For each question, it records a [position](measurement-scales.md) only when the user’s words support one, keeping any conditions or exceptions. A correction replaces the earlier position.
 
-If no single position fits, Polymera keeps the user’s words and leaves the position open.
+One reply can settle one question and leave another open. In the [sample conversation](example-conversation.md), Polymera records support for higher benefits before asking what “pay more” means for tax rates.
 
 ## How the chatbot explains the result
 

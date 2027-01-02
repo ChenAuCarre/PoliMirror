@@ -9,18 +9,18 @@ flowchart TD
     Welcome([Welcome the user]) --> Select[Select a question from the bank]
     Select --> Ask[Ask the question]
     Ask --> Reply[/User replies/]
-    Reply --> Intent{User intent?}
-    Intent -->|answer| Clear{Can the answer be measured?}
+    Reply --> Interpret[Identify intents and infer measurements]
+    Interpret --> Update[Apply any measurements and withdrawals]
+    Update --> Stop{Finish requested or enough evidence?}
+    Stop -->|finish or sufficient evidence| Profile([Explain the profile])
+    Stop -->|No| Intent{How should Polymera respond?}
     Intent -->|help| Help[Offer help and resume]
     Intent -->|skip| Select
-    Intent -->|finish| Profile([Explain the profile])
-    Clear -->|Yes| Update[Record or revise the position]
-    Clear -->|Needs clarification| Follow[Ask a follow-up]
-    Clear -->|Unresolved| Select
+    Intent -->|answer| Clarify{Eligible follow-up?}
+    Clarify -->|Yes| Follow[Ask the follow-up]
+    Clarify -->|No| Select
     Follow --> Reply
     Help --> Reply
-    Update -->|Enough evidence or finish requested| Profile
-    Update -->|Need more evidence| Select
     Select -->|No useful questions left| Profile
 ```
 
@@ -39,9 +39,9 @@ A reply can express several intents. If the user corrects an answer and asks to 
 
 ## How the chatbot measures an answer
 
-Polymera considers the initial answer and its follow-ups together. It uses the user’s words to choose one [position](measurement-scales.md) and keeps any conditions or exceptions. A correction replaces the earlier position.
+Polymera considers the initial reply and its follow-ups together. For each question, it records a [position](measurement-scales.md) only when the user’s words support one, keeping any conditions or exceptions. A correction replaces the earlier position.
 
-If no single position fits, Polymera keeps the user’s words and leaves the position open.
+One reply can settle one question and leave another open. In the [sample conversation](example-conversation.md), Polymera records support for higher benefits before asking what “pay more” means for tax rates.
 
 ## How the chatbot explains the result
 

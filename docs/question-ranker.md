@@ -10,21 +10,29 @@ Only unasked questions in [uncovered topics](scoring.md#coverage-and-stopping) a
 2. Within that axis, prefer topics the user has yet to encounter. This gives a skipped topic a break before its second question comes up.
 3. Break ties using the session’s shuffled order.
 
-If one axis has no candidates, use the other. The ranker reads topic coverage only. The direction and strength of the user’s views have no effect on selection.
+If one axis has no candidates, use the other. The direction and strength of the user’s views have no effect on selection.
 
 ## Clarifying an answer
 
-A [follow-up](chatbot-architecture.md#how-the-chatbot-chooses-a-follow-up) takes priority over a new question. The [inference service](inference.md#clarification) interprets the combined exchange and supplies a `Clarification` for the relevant question ID, which can differ from the last question asked.
+An eligible follow-up takes priority over a new question. The inference service identifies the question that needs clarification. In the [sample conversation](example-conversation.md), a reply about benefits leads to E1’s follow-up on tax rates.
 
-| Status | Action |
-| --- | --- |
-| `clear` | Apply the measurement and continue. |
-| `ambiguous` | Identify the missing detail that could change the measurement. |
-| `unresolved` | Preserve the user’s words, leave the position unknown and move on. |
+```mermaid
+flowchart TD
+    Eligible{Eligible for clarification?} -->|No| Next[Select a new question]
+    Eligible -->|Yes| Match{Does the stored trigger match?}
+    Match -->|Yes| Used{Already asked the stored prompt?}
+    Used -->|Yes| Next
+    Used -->|No| Stored[Return the prompt from the question bank]
+    Match -->|No| Personal[Ask the inference service to phrase the missing detail as a question]
+```
 
-The first clarification needs a specific `detail`. Each subsequent one also requires `made_progress`, meaning the reply added relevant information. The inference service flags equivalent or unresolvable ambiguities as `unresolved`. The ranker also rejects a repeated detail, a repeated stored prompt or a fourth follow-up for the same ID.
+The ranker checks the [clarification](inference.md#clarification) against the follow-ups delivered for that question ID.
 
-For an eligible follow-up, the ranker returns a `stored` selection with the bank prompt when `trigger_matches` is true. Otherwise it returns a `personalized` selection with `prompt=None` and the missing detail for [personalized phrasing](inference.md#generate-a-personalized-follow-up). Both kinds count toward the same limit.
+- The status must be `ambiguous` and the missing `detail` must be specific and new.
+- After the first follow-up, the reply must add relevant information (`made_progress`).
+- Stored and personalized follow-ups share a limit of three per question.
+
+A `stored` selection carries the bank prompt. A `personalized` selection carries the missing detail and leaves `prompt` empty for the inference service.
 
 ## Session integration
 

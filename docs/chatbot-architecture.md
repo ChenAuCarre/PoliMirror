@@ -9,15 +9,16 @@ flowchart TD
     Welcome([Welcome the user]) --> Select[Select a question from the bank]
     Select --> Ask[Ask the question]
     Ask --> Reply[/User replies/]
-    Reply --> Intent{What did the user say?}
-    Intent -->|Clear answer or correction| Update[Update the assessment]
-    Intent -->|Unclear answer| Follow[Ask a follow-up]
+    Reply --> Intent{User intent?}
+    Intent -->|answer| Clear{Clear position?}
+    Intent -->|help| Help[Offer help and resume]
+    Intent -->|skip| Select
+    Intent -->|finish| Profile([Explain the profile])
+    Clear -->|Yes| Update[Record or revise the position]
+    Clear -->|No| Follow[Ask a follow-up]
     Follow --> Reply
-    Intent -->|Needs help| Help[Explain and resume]
     Help --> Reply
-    Intent -->|Skip| Select
-    Intent -->|Finish| Profile([Explain the profile])
-    Update -->|Enough evidence| Profile
+    Update -->|Enough evidence or finish requested| Profile
     Update -->|Need more evidence| Select
     Select -->|No useful questions left| Profile
 ```
@@ -26,19 +27,18 @@ If DeepSeek fails to interpret a reply or phrase a follow-up, the chatbot pauses
 
 ## What the chatbot listens for
 
-An **intent** describes what the user wants to do. A **stance** describes their position on a specific policy. A **reason** explains why they hold it. Someone asking whether taxes would rise has expressed an intent to clarify, with no position on taxation.
+Polymera recognizes four intents. For an answer, it also checks whether the user’s position is clear.
 
-| Intent | Expected behavior |
-| --- | --- |
-| `answer` | Extract each explicit claim with its scope and supporting words. |
-| `clarify` | Explain a term or assumption and resume the pending question. |
-| `explain_question` | Explain why the topic matters without implying a preferred answer. |
-| `uncertain` | Preserve uncertainty and offer clarification or a skip. |
-| `revise` | Update the referenced claim. Ask which claim if the reference is ambiguous. |
-| `skip` | Move on without adding evidence for the skipped question. |
-| `finish` | Stop asking questions and generate the profile. |
+| Intent | Example | What Polymera does |
+| --- | --- | --- |
+| `answer` | “Actually, the city should own the buses.” | Record or revise a clear position. If the position or the correction is unclear, ask a follow-up. |
+| `help` | “What does that mean?”, “Why ask?” or “I’m not sure.” | Explain the question or its purpose. If the user is unsure, offer clarification or a skip. |
+| `skip` | “Let’s move on.” | Select another question without recording a position on this one. |
+| `finish` | “Let’s stop here.” | Stop asking questions and explain the profile. |
 
-A reply can have several intents. If the user corrects an answer and asks to finish, the manager applies the correction before showing the result.
+“Would taxes go up?” asks for help with the question. “Higher earners should pay more” gives an answer that needs a follow-up about amounts and percentages.
+
+A reply can express several intents. If the user corrects an answer and asks to finish, Polymera applies the correction before showing the profile.
 
 ## How the chatbot chooses a follow-up
 

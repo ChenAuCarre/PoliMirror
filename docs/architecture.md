@@ -15,7 +15,7 @@ flowchart TB
     Inference <--> Model["DeepSeek Flash"]
 ```
 
-The demo runs as one Python application. It reads the [question bank](../data/question-bank.json) using the [documented fields](question-bank-review.md#reading-an-entry) and keeps each conversation in memory until it ends, expires or the server restarts.
+The demo runs as one Python application. It matches the [question bank](../data/question-bank.json) to the [measurement scales](../data/measurement-scales.json) by question ID and keeps each conversation in memory until it ends, expires or the server restarts.
 
 ## Technology stack
 
@@ -39,6 +39,8 @@ The browser sends JSON and uses a session cookie to keep track of the conversati
 
 ## DeepSeek integration
 
+For each [measurement](chatbot-architecture.md#how-the-chatbot-measures-an-answer), validate the returned question ID and check that any non-null position belongs to that question’s scale.
+
 The inference module uses [`deepseek-flash`](https://api-docs.deepseek.com/quick_start/pricing/) with [thinking disabled](https://api-docs.deepseek.com/guides/thinking_mode) and [JSON output](https://api-docs.deepseek.com/guides/json_mode). One request interprets the reply. A second request is needed only for a personalized follow-up.
 
 If either request fails, return an error and preserve the pending turn. The browser displays the error and waits for the user to select **Retry**. Retry only the failed step. If interpretation succeeded, reuse it without scoring the reply again.
@@ -49,6 +51,7 @@ Keep `DEEPSEEK_API_KEY` on the server. Before collecting real replies, review De
 
 - Replay the [sample conversation](example-conversation.md). Check that asking about taxes adds no stance, a correction updates the earlier answer and the final answer counts before the chatbot honors the request to finish.
 - Verify that repeated answers add no weight.
+- Try E2 with three replies. Naming only a route operator should trigger the stored question about ownership. Saying “It depends on city size” should trigger a personalized question about city size. A clear answer covering ownership and reasons should move the conversation on.
 - Simulate interpretation and phrasing failures separately. Verify that the error appears and no substitute question or automatic retry follows. Select **Retry** and check that only the failed step runs again and the reply counts once.
 - Check the marker in all four quadrants. For coordinates from −1 to +1, use `cx = 370 × economic` and `cy = −370 × social` inside the SVG’s centered group.
 

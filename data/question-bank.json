@@ -168,11 +168,11 @@
     "id": "S8",
     "axis": "social",
     "topic": "state_power",
-    "prompt": "What limits, if any, should an elected legislature place on a national leader’s powers?",
+    "prompt": "Which major policy decisions, if any, should require the legislature’s approval before a national leader can act?",
     "follow_up": {
-      "trigger": "The user discusses legislative oversight but leaves electoral accountability open.",
-      "prompt": "What say should voters have over whether that leader stays in office?"
+      "trigger": "The user wants the legislature involved but leaves unclear when its approval is required.",
+      "prompt": "Should the legislature have the power to block a decision before it takes effect? If so, which decisions?"
     },
-    "interpretation_limit": "Separate legislative checks from elections. Temporary emergency powers need not extend to ordinary government."
+    "interpretation_limit": "Consultation or later review does not establish a requirement for prior approval. Keep emergency exceptions separate from ordinary powers."
   }
 ]

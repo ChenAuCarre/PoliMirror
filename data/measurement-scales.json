@@ -1,0 +1,96 @@
+{
+  "E1": {
+    "1": "Higher earners should pay a much smaller percentage of their income in tax.",
+    "2": "Higher earners should pay a smaller percentage.",
+    "3": "Everyone should pay the same percentage.",
+    "4": "Higher earners should pay a larger percentage.",
+    "5": "Higher earners should pay a much larger percentage."
+  },
+  "E2": {
+    "1": "Private owners should own all the transport assets under discussion.",
+    "2": "Private owners should own most of those assets.",
+    "3": "Public and private owners should have roughly equal shares.",
+    "4": "Public authorities should own most of those assets.",
+    "5": "Public authorities should own all the transport assets under discussion."
+  },
+  "E3": {
+    "1": "Individuals alone should cover their basic needs.",
+    "2": "Individuals should take primary responsibility, with limited government help.",
+    "3": "Individuals and government should share responsibility equally.",
+    "4": "Government should take primary responsibility, with some individual obligations.",
+    "5": "Government should guarantee basic provision without requiring an individual contribution."
+  },
+  "E4": {
+    "1": "Strongly opposes government redistribution from higher to lower earners.",
+    "2": "Generally opposes government redistribution from higher to lower earners.",
+    "3": "Explicitly neutral about government redistribution from higher to lower earners.",
+    "4": "Generally supports government redistribution from higher to lower earners.",
+    "5": "Strongly supports government redistribution from higher to lower earners."
+  },
+  "E5": {
+    "1": "Opposes raising benefits for low-income households if taxes must rise.",
+    "2": "Regards raising benefits and taxes or keeping both unchanged as equally acceptable.",
+    "3": "Supports raising benefits for low-income households even if taxes must rise."
+  },
+  "E6": {
+    "1": "Gives overwhelming priority to narrowing income gaps.",
+    "2": "Gives more weight to narrowing income gaps than to rewarding extra effort.",
+    "3": "Gives equal weight to narrowing income gaps and rewarding extra effort.",
+    "4": "Gives more weight to rewarding extra effort than to narrowing income gaps.",
+    "5": "Gives overwhelming priority to rewarding extra effort."
+  },
+  "E7": {
+    "1": "Competition is overwhelmingly harmful.",
+    "2": "Competition does more harm than good.",
+    "3": "The benefits and harms of competition roughly balance out.",
+    "4": "Competition does more good than harm.",
+    "5": "Competition is overwhelmingly beneficial."
+  },
+  "E8": {
+    "1": "The health service should receive most of its funding from sources other than taxes.",
+    "2": "Taxes and other sources should each cover about half of health service funding.",
+    "3": "Taxes should cover most or all of health service funding."
+  },
+  "S1": {
+    "1": "Authorities should never obtain travel records without notifying the person beforehand or at the time.",
+    "2": "Authorities may obtain travel records without immediate notice only under specified conditions.",
+    "3": "Authorities should generally be free to obtain travel records without notifying the person."
+  },
+  "S2": {
+    "1": "A meeting’s political viewpoint should never be grounds for cancellation.",
+    "2": "A meeting’s political viewpoint may justify cancellation in specific circumstances.",
+    "3": "The city should have broad discretion to cancel meetings because of their political viewpoint."
+  },
+  "S3": {
+    "1": "Personal moral judgment generally takes priority over the duty to obey an unjust law.",
+    "2": "People generally have a duty to obey the law, with justified exceptions.",
+    "3": "People must always obey the law, even when they believe it is unjust."
+  },
+  "S4": {
+    "1": "Authorities should impose no restrictions on films or magazines on moral grounds.",
+    "2": "Moral restrictions should apply only to minors.",
+    "3": "Authorities may restrict adult access to films or magazines on moral grounds."
+  },
+  "S5": {
+    "1": "Sentences should be substantially lighter.",
+    "2": "Sentences should be moderately lighter.",
+    "3": "Sentence severity should stay the same.",
+    "4": "Sentences should be moderately tougher.",
+    "5": "Sentences should be substantially tougher."
+  },
+  "S6": {
+    "1": "Public authorities should never use surveillance cameras in public spaces.",
+    "2": "Public authorities may use cameras only in specified places or circumstances.",
+    "3": "Public authorities should generally be allowed to use cameras throughout public spaces."
+  },
+  "S7": {
+    "1": "Schools should teach children to use their own judgment before complying with instructions.",
+    "2": "Schools should teach children to follow instructions by default, with justified exceptions.",
+    "3": "Schools should teach children to obey instructions unconditionally."
+  },
+  "S8": {
+    "1": "The legislature should have to approve all major policy decisions before the leader acts.",
+    "2": "The legislature should have to approve only certain kinds of major policy decisions before the leader acts.",
+    "3": "The leader should be able to make all major policy decisions without prior legislative approval."
+  }
+}

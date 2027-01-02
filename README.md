@@ -29,4 +29,4 @@ Two people might agree that taxes should fund public transport and disagree abou
 
 - [How the chatbot works](docs/chatbot-architecture.md)
 - [Project architecture and technology stack](docs/architecture.md)
-- [Question bank and survey sources](docs/question-bank-review.md)
+- [Question bank, measurement scales and survey sources](docs/question-bank-review.md)

@@ -47,17 +47,40 @@ A reply can have several intents. If the user corrects an answer and asks to fin
 
 ## How the chatbot chooses a follow-up
 
+When an answer leaves a relevant point unclear, the ranker checks the stored follow-up’s trigger. If it matches, Polymera asks the stored question. Otherwise, the dialogue manager asks DeepSeek to phrase a neutral question about the specific point the user left unclear. If the user remains unsure, Polymera offers to clarify or move on.
+
 In the [sample conversation](example-conversation.md), the user answers a question about ownership by describing who should run the buses.
 
 > I’d let private companies bid for the routes. But the city should set the timetable. I used to finish work at eleven and the last bus left at ten forty.
 
 The reply leaves vehicle ownership open, so the ranker selects E2’s stored follow-up, “Would you want the operator to own the vehicles too?” The answer explains why the user wants city ownership even when a private firm runs the service.
 
-A personalized follow-up can explore a reason in the user’s own context. Asking how they got home reveals how much of their shift premium went toward taxi fares. Polymera uses that context to ask about help with living costs.
+Suppose instead the user says, “It depends on how big the city is.” E2’s stored follow-up assumes the user has named an operator. Here DeepSeek could ask, “How would the size of the city affect who you’d want to own the buses?”
 
 Later, the user volunteers that higher earners should pay more. The ranker can go straight to E1’s follow-up about amounts and percentages, even though Polymera was asking about benefit spending.
 
-Once the reasoning is clear, the ranker favors topics that have received less attention. It avoids skipped and answered questions. It can select a stored prompt from the [question bank](question-bank-review.md) or ask DeepSeek to phrase a follow-up for a specific purpose. Each stored follow-up describes when it applies and which distinction to preserve. The bank groups questions by axis and topic so the ranker can explore a different context. This requires no model training.
+Once the answer is clear, the ranker selects another question from the [question bank](question-bank-review.md). It favors topics that have received less attention and avoids skipped and answered questions.
+
+## How the chatbot measures an answer
+
+For each question, the inference service reads the prompt, interpretation limit, [scale descriptions](../data/measurement-scales.json) and relevant exchange. It uses the user’s own words as evidence. If a clarification could change the choice, ask it before settling on a position. A follow-up or correction updates the same question’s result.
+
+For example, the user might say “Only with a warrant” and then clarify “Tell them once it’s safe.” The combined S1 result would look like this.
+
+```json
+{
+  "question_id": "S1",
+  "position": 2,
+  "evidence": "Only with a warrant",
+  "conditions": "Notify the person once it is safe."
+}
+```
+
+- `position` is one integer from the question’s scale or `null` if no single description fits. The JSON file uses string keys for the numbers.
+- `evidence` quotes the user’s supporting words. Use `null` when the user has expressed no stance.
+- Include `conditions` when a preference has a limited scope or an exception. Only record conditions the user expressed.
+
+For S5, a user might want much tougher sentences for violent offenses and much lighter ones for minor offenses. If they have no overall preference, keep both statements as evidence and leave `position` as `null`. Position 3 would mean they want sentences unchanged.
 
 ## How the chatbot explains the result
 

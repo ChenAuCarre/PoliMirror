@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 QUESTIONS = json.loads((ROOT / "data/question-bank.json").read_text(encoding="utf-8"))
+SCALES = json.loads((ROOT / "data/measurement-scales.json").read_text(encoding="utf-8"))
 
 
 class QuestionBankTests(unittest.TestCase):
@@ -35,3 +36,18 @@ class QuestionBankTests(unittest.TestCase):
                 self.assertTrue(q["interpretation_limit"].strip())
                 for prompt in (q["prompt"], follow_up["prompt"]):
                     self.assertRegex(prompt, r"^\S.+\?$")
+
+
+class MeasurementScaleTests(unittest.TestCase):
+    def test_one_scale_per_question(self):
+        self.assertCountEqual(SCALES.keys(), [q["id"] for q in QUESTIONS])
+
+    def test_positions_and_descriptions(self):
+        five_positions = {"E1", "E2", "E3", "E4", "E6", "E7", "S5"}
+        for question_id, scale in SCALES.items():
+            with self.subTest(question=question_id):
+                count = 5 if question_id in five_positions else 3
+                self.assertEqual(set(scale), {str(i) for i in range(1, count + 1)})
+                descriptions = {label.strip() for label in scale.values()}
+                self.assertNotIn("", descriptions)
+                self.assertEqual(len(descriptions), count)

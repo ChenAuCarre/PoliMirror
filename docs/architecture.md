@@ -40,11 +40,28 @@ The browser sends JSON and uses a session cookie to keep track of the conversati
 
 ## DeepSeek integration
 
-For each [measurement](chatbot-architecture.md#how-the-chatbot-measures-an-answer), validate the returned question ID and check that any non-null position belongs to that question’s scale.
+The inference module uses [`deepseek-flash`](https://api-docs.deepseek.com/quick_start/pricing/) with [thinking disabled](https://api-docs.deepseek.com/guides/thinking_mode) and [JSON output](https://api-docs.deepseek.com/guides/json_mode). The first request interprets the reply using the relevant exchange, prompt, interpretation limit and scale descriptions.
 
-The inference module uses [`deepseek-flash`](https://api-docs.deepseek.com/quick_start/pricing/) with [thinking disabled](https://api-docs.deepseek.com/guides/thinking_mode) and [JSON output](https://api-docs.deepseek.com/guides/json_mode). One request interprets the reply. A second request is needed only for a personalized follow-up.
+When an answer needs clarification, the ranker checks the stored follow-up’s trigger. If it matches, the dialogue manager uses the stored prompt. Otherwise, it makes a second request for a neutral question about the unresolved point. See the [follow-up flowchart](chatbot-architecture.md#how-the-chatbot-chooses-a-follow-up).
 
-If either request fails, return an error and preserve the pending turn. The browser displays the error and waits for the user to select **Retry**. Retry only the failed step. If interpretation succeeded, reuse it without scoring the reply again.
+### Measurement format
+
+A follow-up or correction updates the existing [measurement](chatbot-architecture.md#how-the-chatbot-measures-an-answer) for that question.
+
+| Field | Validation |
+| --- | --- |
+| `question_id` | Matches the question being measured. |
+| `position` | An integer on that question’s scale, or `null` if no single position fits. |
+| `evidence` | The user’s supporting words, or `null` if they expressed no stance. |
+| `conditions` | Optional text describing any limits or exceptions the user stated. |
+
+### Error handling and retry
+
+If interpretation or follow-up phrasing fails, preserve the pending turn and show “I couldn’t process your message. Please select **Retry** to try again.”
+
+Wait for the user to select **Retry**, then repeat only the failed request. The user’s reply stays available. If interpretation succeeded, reuse it without scoring the reply again.
+
+### Data handling
 
 Keep `DEEPSEEK_API_KEY` on the server. Before collecting real replies, review DeepSeek’s retention terms and tell users what is sent. Send only relevant context and keep replies and profiles out of logs.
 
@@ -52,14 +69,10 @@ Keep `DEEPSEEK_API_KEY` on the server. Before collecting real replies, review De
 
 - Replay the [sample conversation](example-conversation.md). Check that asking about taxes adds no stance, a correction updates the earlier answer and the final answer counts before the chatbot honors the request to finish.
 - Verify that repeated answers add no weight.
-- Try E2 with three replies. Naming only a route operator should trigger the stored question about ownership. Saying “It depends on city size” should trigger a personalized question about city size. A clear answer covering ownership and reasons should move the conversation on.
+- Check that a matching trigger uses the stored follow-up, an unmatched ambiguity prompts a second model request, and a clear answer needs neither.
 - Simulate interpretation and phrasing failures separately. Verify that the error appears and no substitute question or automatic retry follows. Select **Retry** and check that only the failed step runs again and the reply counts once.
 - Check the marker in all four quadrants. For coordinates from −1 to +1, use `cx = 370 × economic` and `cy = −370 × social` inside the SVG’s centered group.
 
-Test each [profile outcome](chatbot-architecture.md#how-the-chatbot-explains-the-result) with the corresponding evidence and stopping condition.
+Test all three [profile outcomes](chatbot-architecture.md#how-the-chatbot-explains-the-result). Verify that sufficient evidence ends the conversation immediately. For limited or missing evidence, test both a user request to finish and exhaustion of useful questions.
 
-| Evidence | How the conversation ends | Expected result |
-| --- | --- | --- |
-| Sufficient on both axes | The scoring engine reports enough evidence. | Plot an estimated position without asking another question. |
-| Some on both axes, limited on at least one | The user asks to finish, as in the sample, or no useful questions remain. | Plot a provisional position and explain what remains uncertain. |
-| None on one or both axes | The user asks to finish or no useful questions remain. | Show a partial profile and leave the compass unmarked. |
+The threshold for sufficient evidence remains open.

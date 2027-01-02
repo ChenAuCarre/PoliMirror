@@ -11,8 +11,4 @@ Use the [initial reply and follow-ups together](chatbot-architecture.md#how-the-
 
 S8 adapts Q235 to ask which major policy decisions require prior legislative approval. The three positions cover all decisions, selected kinds of decisions, or none. A requirement to consult legislators or report to them afterward leaves prior approval open. The original survey also asks about elections.
 
-## Using a scale
-
-[`SCALES`](../question_bank.py) maps a question ID to an ordered set of descriptions. The JSON keys are consecutive strings starting at `"1"`. The [inference service](inference.md#measurements) returns the matching position as an integer and preserves the supporting words and conditions.
-
-The [scoring engine](scoring.md#from-a-position-to-a-coordinate) uses the scale length and the question’s direction to convert that position to a contribution. The [original survey codes](question-bank-review.md#survey-sources-and-measurement-scales) document the source items. Only the PoliMirror positions enter scoring.
+PoliMirror scores positions on these scales. The [original survey codes](question-bank-review.md#survey-sources-and-measurement-scales) describe how the source surveys recorded responses.

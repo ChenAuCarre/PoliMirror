@@ -23,9 +23,11 @@ The coordinate is the arithmetic mean of the contributions on that axis. Economi
 
 A midpoint contributes zero and counts toward coverage. For example, S1 position 2 permits access without immediate notice under specified conditions. The explanation preserves those conditions. Unknown positions contribute nothing to the sum or the count. An axis with no measured positions has no coordinate.
 
+Each question contributes at most once. A correction replaces its earlier position. A withdrawal removes that contribution and can reopen a topic if it was the only measurement there. Skips and unclear replies leave existing measurements unchanged.
+
 ## Coverage and stopping
 
-An axis has sufficient evidence when each of its [four topics](question-bank-review.md#what-the-bank-covers) has at least one measured question. Two answers in one topic both contribute to the mean and cover one topic. Coverage describes the breadth of the conversation.
+An axis has sufficient evidence when each of its [four topics](question-bank-review.md#what-the-bank-covers) has at least one measured question. Two answers in one topic both contribute to the mean and cover one topic. The assessment includes all measurements from the final reply, even when the user asks to finish in the same message.
 
 | Condition | Result |
 | --- | --- |
@@ -33,9 +35,3 @@ An axis has sufficient evidence when each of its [four topics](question-bank-rev
 | Coverage incomplete and the conversation can continue | Ask another question. |
 | User finishes or useful questions run out, with some evidence on both axes | Show a provisional profile. |
 | User finishes or useful questions run out, with an empty axis | Show a partial profile without a marker. |
-
-## Using the engine
-
-Create one `ScoringEngine` per conversation. Call `update(question_id, position)` for each measurement. A correction replaces the previous position. Pass `None` to withdraw a measurement. An omitted question keeps its previous position. Skips and ambiguous replies need no update. Unknown IDs and invalid positions raise `ValueError`. The dialogue manager retains the supporting words and conditions.
-
-After applying all measurements from the turn, call `assess()`. Pass `finish_requested=True` when the user asks to stop or `questions_remaining=False` when the ranker runs out of useful questions. Each axis reports its coordinate and missing topics. The profile is `None` while the conversation continues, then `estimated`, `provisional` or `partial`.

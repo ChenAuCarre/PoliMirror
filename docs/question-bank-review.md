@@ -1,6 +1,6 @@
 # PoliMirror question bank
 
-The [question bank](../data/question-bank.json) contains eight economic questions (E1–E8) and eight social questions (S1–S8). Each question is open-ended and includes a conditional follow-up.
+The [question bank](../data/question-bank.json) contains eight economic questions (E1–E8) and eight social questions (S1–S8). Each open-ended question has a conditional follow-up and its own [measurement scale](measurement-scales.md).
 
 ## What the bank covers
 
@@ -17,8 +17,6 @@ The [question bank](../data/question-bank.json) contains eight economic question
 
 ## Reading an entry
 
-The JSON file is a list of questions. Each has seven fields.
-
 | Field | Use |
 | --- | --- |
 | `id` | Track answered and skipped questions across rephrasings. |
@@ -30,12 +28,6 @@ The JSON file is a list of questions. Each has seven fields.
 | `interpretation_limit` | Identify what the reply leaves unresolved. |
 
 In the [sample conversation](example-conversation.md), the user wants private companies to bid for bus routes. E2’s follow-up asks who should own the vehicles. The user chooses the city and leaves depot ownership open.
-
-## Using the bank
-
-[`question_bank.py`](../question_bank.py) indexes entries by ID in `QUESTIONS` and loads the corresponding [measurement scales](measurement-scales.md) into `SCALES`. Each question has exactly one scale.
-
-The [inference service](inference.md) uses the prompt and interpretation limit to match the user’s words to a position. It checks the stored trigger against any missing detail. The ranker chooses which prompt to deliver.
 
 ## Survey sources and measurement scales
 

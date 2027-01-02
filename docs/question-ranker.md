@@ -26,19 +26,6 @@ flowchart TD
     Match -->|No| Personal[Ask the inference service to phrase the missing detail as a question]
 ```
 
-The ranker checks the [clarification](inference.md#clarification) against the follow-ups delivered for that question ID.
+A follow-up is eligible when a new detail could distinguish between possible positions. After the first follow-up, the user’s reply must also add relevant information.
 
-- The status must be `ambiguous` and the missing `detail` must be specific and new.
-- After the first follow-up, the reply must add relevant information (`made_progress`).
-- Stored and personalized follow-ups share a limit of three per question.
-
-A `stored` selection carries the bank prompt. A `personalized` selection carries the missing detail and leaves `prompt` empty for the inference service.
-
-## Session integration
-
-Create one `QuestionRanker()` per session. Tests can pass a fixed `seed`. The dialogue manager owns the history of delivered selections.
-
-1. Apply measurements and corrections, then call `assess()` with any finish request. If the assessment has a profile, show it immediately.
-2. For help, resume the pending question. For a skip, omit clarification. Neither action adds a follow-up to history.
-3. Call `ranker.select(assessment, history, clarification)`. Use an empty history and omit clarification for the opening turn.
-4. Append a selection only after delivering the question. A retry reuses the pending selection. If selection returns `None` with no profile, call `assess(questions_remaining=False)` to end the conversation.
+The limit is three follow-ups per question, counting both stored and personalized prompts. Only delivered follow-ups count. Help requests and retries leave the count unchanged.

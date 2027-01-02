@@ -1,31 +1,25 @@
 # How the PoliMirror chatbot works
 
-PoliMirror welcomes the user. The question ranker selects an opening question from the [question bank](question-bank-review.md). Each reply helps the chatbot decide whether to clarify, ask another question or explain the result. See the [project architecture](architecture.md) for the technical setup.
+The question ranker selects the opening question from the [bank](question-bank-review.md). After the user replies, DeepSeek interprets the message and the dialogue manager chooses the next step.
 
 ## Conversation flow
 
 ```mermaid
 flowchart TD
-    Start([Start]) --> Welcome[Welcome the user]
-    Welcome --> Open[Ranker selects an opening question from the bank]
-    Open --> Ask[Ask the question]
-    Ask --> Read[Interpret the reply]
-    Read --> Update[Apply any answers or corrections]
-    Update --> Intent{User intent?}
-    Intent -->|Finish| Profile[Explain the profile]
-    Intent -->|Help or uncertainty| Help[Offer help and resume the same question]
-    Help --> Read
-    Intent -->|Skip| Next
-    Intent -->|Continue| Enough{Enough evidence?}
-    Enough -->|Yes| Profile
-    Enough -->|No| Probe{Clarification needed?}
-    Probe -->|Yes| Follow[Select or generate a follow-up]
-    Follow --> Ask
-    Probe -->|No| Next{Another useful question?}
-    Next -->|Yes| Select[Ranker selects the next question from the bank]
-    Select --> Ask
-    Next -->|No| Profile
-    Profile --> End([End])
+    Welcome([Welcome the user]) --> Select[Select a question from the bank]
+    Select --> Ask[Ask the question]
+    Ask --> Reply[/User replies/]
+    Reply --> Intent{What did the user say?}
+    Intent -->|Clear answer or correction| Update[Update the assessment]
+    Intent -->|Unclear answer| Follow[Ask a follow-up]
+    Follow --> Reply
+    Intent -->|Needs help| Help[Explain and resume]
+    Help --> Reply
+    Intent -->|Skip| Select
+    Intent -->|Finish| Profile([Explain the profile])
+    Update -->|Enough evidence| Profile
+    Update -->|Need more evidence| Select
+    Select -->|No useful questions left| Profile
 ```
 
 If DeepSeek fails to interpret a reply or phrase a follow-up, the chatbot pauses and shows an error such as “I couldn’t process your message. Please select **Retry** to try again.” The user can [retry the failed step](architecture.md#deepseek-integration) without retyping their reply.

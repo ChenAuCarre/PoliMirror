@@ -18,7 +18,7 @@ flowchart TB
 
 The demo runs as one Python application. It matches the [question bank](../data/question-bank.json) to the [measurement scales](../data/measurement-scales.json) by question ID and keeps each conversation in memory until it ends, expires or the server restarts.
 
-The dialogue manager keeps one [scoring engine](scoring.md) per session. It applies the turn’s measurements before checking coverage and selecting the [profile outcome](chatbot-architecture.md#how-the-chatbot-explains-the-result).
+The dialogue manager keeps one [scoring engine](scoring.md) and [question ranker](question-ranker.md) per session. It applies the turn’s measurements before checking coverage and selecting the [profile outcome](chatbot-architecture.md#how-the-chatbot-explains-the-result).
 
 ## Technology stack
 
@@ -27,7 +27,7 @@ The dialogue manager keeps one [scoring engine](scoring.md) per session. It appl
 | Browser | React, TypeScript, Vite, Tailwind CSS | Display the chat and mark the [compass SVG](../assets/political-compass.svg) |
 | Backend | FastAPI, Pydantic | Handle messages and validate model responses |
 | Inference | DeepSeek Flash | Interpret replies and phrase follow-ups |
-| Testing | Python unittest | Check the question bank, measurement scales and scoring engine |
+| Testing | Python unittest | Check the bank, scales, scoring engine and ranker |
 | Demo | Docker, Uvicorn | Serve the built frontend and backend together |
 
 ## HTTP interface
@@ -36,7 +36,7 @@ The browser sends JSON and uses a session cookie to keep track of the conversati
 
 | Request | What happens |
 | --- | --- |
-| `POST /api/sessions` | Have the ranker select an opening question from the bank. Return the welcome and the question as separate messages. |
+| `POST /api/sessions` | Shuffle the bank once and select the first question. Return the welcome and the question as separate messages. |
 | `POST /api/turns` | Accept a reply and return the next message, the final profile or an error if inference fails. |
 | `DELETE /api/sessions/current` | Clear the conversation. |
 
@@ -44,7 +44,7 @@ The browser sends JSON and uses a session cookie to keep track of the conversati
 
 The inference module uses [`deepseek-flash`](https://api-docs.deepseek.com/quick_start/pricing/) with [thinking disabled](https://api-docs.deepseek.com/guides/thinking_mode) and [JSON output](https://api-docs.deepseek.com/guides/json_mode). The first request interprets the reply using the relevant exchange, prompt, interpretation limit and scale descriptions.
 
-When an answer needs clarification, the ranker checks the stored follow-up’s trigger. If it matches, the dialogue manager uses the stored prompt. Otherwise, it makes a second request for a neutral question about the unresolved point. See the [follow-up flowchart](chatbot-architecture.md#how-the-chatbot-chooses-a-follow-up).
+The interpretation includes the [clarification status](question-ranker.md#clarifying-an-answer), missing detail, progress and stored trigger match. The ranker selects a stored follow-up, requests personalized phrasing or moves on. Only personalized phrasing requires a second model request. See the [follow-up flowchart](chatbot-architecture.md#how-the-chatbot-chooses-a-follow-up).
 
 ### Measurement format
 

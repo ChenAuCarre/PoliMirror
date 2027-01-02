@@ -1,6 +1,6 @@
 # How the PoliMirror chatbot works
 
-Polymera welcomes the user and asks an opening question from the [question bank](question-bank-review.md). Each reply guides what happens next.
+Polymera welcomes the user and opens with a randomly selected question from the [question bank](question-bank-review.md). The [ranker](question-ranker.md) favors the axis with less topic coverage and switches axes on ties.
 
 ## Conversation flow
 
@@ -10,12 +10,13 @@ flowchart TD
     Select --> Ask[Ask the question]
     Ask --> Reply[/User replies/]
     Reply --> Intent{User intent?}
-    Intent -->|answer| Clear{Clear position?}
+    Intent -->|answer| Clear{Can the answer be measured?}
     Intent -->|help| Help[Offer help and resume]
     Intent -->|skip| Select
     Intent -->|finish| Profile([Explain the profile])
     Clear -->|Yes| Update[Record or revise the position]
-    Clear -->|No| Follow[Ask a follow-up]
+    Clear -->|Needs clarification| Follow[Ask a follow-up]
+    Clear -->|Unresolved| Select
     Follow --> Reply
     Help --> Reply
     Update -->|Enough evidence or finish requested| Profile
@@ -29,7 +30,7 @@ Polymera recognizes four intents. For an answer, it also checks whether the user
 
 | Intent | Example | What Polymera does |
 | --- | --- | --- |
-| `answer` | “Actually, the city should own the buses.” | Record or revise a clear position. If the position or the correction is unclear, ask a follow-up. |
+| `answer` | “Actually, the city should own the buses.” | Record or revise a clear position. Ask a follow-up if it can resolve an ambiguity. |
 | `help` | “What does that mean?”, “Why ask?” or “I’m not sure.” | Explain the question or its purpose. If the user is unsure, offer clarification or a skip. |
 | `skip` | “Let’s move on.” | Select another question without recording a position on this one. |
 | `finish` | “Let’s stop here.” | Stop asking questions and explain the profile. |
@@ -38,11 +39,13 @@ A reply can express several intents. If the user corrects an answer and asks to 
 
 ## How the chatbot chooses a follow-up
 
-Polymera asks a follow-up when a missing detail could change how it interprets the answer.
+Polymera asks up to three follow-ups per question. Each one addresses a distinct detail that could change the measurement. After the first follow-up, Polymera continues only if the reply adds relevant information.
 
 ```mermaid
 flowchart TD
-    Match{Does the reply match the follow-up trigger?}
+    Need{Can another question resolve a new detail within the limit?}
+    Need -->|No| Move[Leave the position open and move on]
+    Need -->|Yes| Match{Does the stored trigger match?}
     Match -->|Yes| Stored[Ranker selects the stored prompt from the question bank]
     Match -->|No| Personal[DeepSeek writes a question about the missing detail]
     Stored --> Ask[Polymera asks the follow-up]

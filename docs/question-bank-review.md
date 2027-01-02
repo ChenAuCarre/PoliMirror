@@ -26,7 +26,7 @@ The JSON file is a list of questions. Each has seven fields.
 | `topic` | Find a topic the conversation has yet to cover. |
 | `direction` | Orient the [score](scoring.md) on its axis using +1 or −1. |
 | `prompt` | Ask the opening question for this item. |
-| `follow_up` | Use the stored `prompt` when its `trigger` matches. If a different point needs clarification, [generate a personalized follow-up](chatbot-architecture.md#how-the-chatbot-chooses-a-follow-up). |
+| `follow_up` | The [ranker](question-ranker.md#clarifying-an-answer) uses the stored `prompt` once if its `trigger` matches. |
 | `interpretation_limit` | Identify what the reply leaves unresolved. |
 
 In the [sample conversation](example-conversation.md), the user wants private companies to bid for bus routes. E2’s follow-up asks who should own the vehicles. The user chooses the city and leaves depot ownership open.
@@ -44,7 +44,7 @@ Use the [initial reply and follow-ups together](chatbot-architecture.md#how-the-
 
 S8 adapts Q235 to ask which major policy decisions require prior legislative approval. The three positions cover all decisions, selected kinds of decisions, or none. A requirement to consult legislators or report to them afterward leaves prior approval open. The original survey also asks about elections.
 
-Run `python3 -B -m unittest discover -s tests` from the repository root to check the bank, scales and scoring engine offline.
+Run `python3 -B -m unittest discover -s tests` from the repository root to check the bank, scales, scoring engine and ranker offline.
 
 ## Survey sources and measurement scales
 

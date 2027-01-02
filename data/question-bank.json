@@ -1,0 +1,178 @@
+[
+  {
+    "id": "E1",
+    "axis": "economic",
+    "topic": "taxation",
+    "prompt": "How should the percentage of income people pay in tax change as their income rises, if at all?",
+    "follow_up": {
+      "trigger": "Higher earners should pay more, but the reply leaves the percentage unclear.",
+      "prompt": "Do you mean a larger amount, a higher percentage, or both?"
+    },
+    "interpretation_limit": "A larger payment can reflect the same tax rate. Keep a local tax preference specific to that tax."
+  },
+  {
+    "id": "E2",
+    "axis": "economic",
+    "topic": "markets",
+    "prompt": "Who should own the buses and depots in a city transport system, and why?",
+    "follow_up": {
+      "trigger": "The user names an operator without saying who should own the vehicles.",
+      "prompt": "Would you want the operator to own the vehicles too?"
+    },
+    "interpretation_limit": "Operating a route and owning the buses are separate decisions. A transport preference need not apply to other industries."
+  },
+  {
+    "id": "E3",
+    "axis": "economic",
+    "topic": "provision",
+    "prompt": "When someone cannot cover basic living costs, how should responsibility be shared between the individual and government?",
+    "follow_up": {
+      "trigger": "Responsibility depends on circumstances the user has not specified.",
+      "prompt": "Which circumstances would change what you expect each side to do?"
+    },
+    "interpretation_limit": "Keep conditions specific to the benefit discussed."
+  },
+  {
+    "id": "E4",
+    "axis": "economic",
+    "topic": "distribution",
+    "prompt": "What role, if any, should government play in moving income from higher earners to lower earners?",
+    "follow_up": {
+      "trigger": "The user wants less inequality but has not specified a method.",
+      "prompt": "How would you feel about using taxes on higher earners to fund payments to lower earners?"
+    },
+    "interpretation_limit": "A preference for narrower income gaps leaves the means open."
+  },
+  {
+    "id": "E5",
+    "axis": "economic",
+    "topic": "provision",
+    "prompt": "If raising benefits for people on low incomes meant higher taxes, what would you want the government to do?",
+    "follow_up": {
+      "trigger": "The user supports higher benefits but proposes funding them from savings.",
+      "prompt": "How would your answer change if those savings were unavailable?"
+    },
+    "interpretation_limit": "Distinguish support for the benefit from willingness to fund it through taxes."
+  },
+  {
+    "id": "E6",
+    "axis": "economic",
+    "topic": "distribution",
+    "prompt": "How would you balance keeping incomes closer together with rewarding extra effort?",
+    "follow_up": {
+      "trigger": "The user sees room for both but gives no example.",
+      "prompt": "What difference in pay, if any, would seem fair for taking on extra work?"
+    },
+    "interpretation_limit": "A view on pay differences alone leaves tax and transfer policy open."
+  },
+  {
+    "id": "E7",
+    "axis": "economic",
+    "topic": "markets",
+    "prompt": "When businesses compete for customers, what effects matter most to you?",
+    "follow_up": {
+      "trigger": "The user describes an outcome without evaluating it.",
+      "prompt": "On balance, how helpful or harmful is competition in that example?"
+    },
+    "interpretation_limit": "Keep the judgment specific to the market discussed. It implies no particular ownership model."
+  },
+  {
+    "id": "E8",
+    "axis": "economic",
+    "topic": "taxation",
+    "prompt": "How should a national health service raise most of its funds?",
+    "follow_up": {
+      "trigger": "The user wants care to be free at the point of use but has not explained financing.",
+      "prompt": "What role should taxes play in paying for that care?"
+    },
+    "interpretation_limit": "Free access does not identify a funding source. Keep preferences specific to health care."
+  },
+  {
+    "id": "S1",
+    "axis": "social",
+    "topic": "privacy",
+    "prompt": "When, if ever, should authorities be able to obtain someone’s travel records without telling them?",
+    "follow_up": {
+      "trigger": "The user mentions a warrant without addressing notification.",
+      "prompt": "When should the person find out, if at all?"
+    },
+    "interpretation_limit": "A warrant leaves notification unresolved. Preserve distinctions between targeted and bulk access and any emergency exceptions."
+  },
+  {
+    "id": "S2",
+    "axis": "social",
+    "topic": "expression",
+    "prompt": "What limits, if any, should a city place on public meetings opposing its policies?",
+    "follow_up": {
+      "trigger": "Residents object, but the grounds for cancellation are unclear.",
+      "prompt": "What would justify cancelling a meeting?"
+    },
+    "interpretation_limit": "Separate objections to a viewpoint from safety concerns."
+  },
+  {
+    "id": "S3",
+    "axis": "social",
+    "topic": "authority",
+    "prompt": "How should someone decide whether to follow a law they believe is unjust?",
+    "follow_up": {
+      "trigger": "The user gives one example without explaining how the decision would vary.",
+      "prompt": "What would change your answer in another case?"
+    },
+    "interpretation_limit": "Fear of punishment does not imply a duty to obey."
+  },
+  {
+    "id": "S4",
+    "axis": "social",
+    "topic": "expression",
+    "prompt": "What limits, if any, should authorities put on films or magazines because of their moral content?",
+    "follow_up": {
+      "trigger": "The reply mentions unsuitable material without identifying the audience.",
+      "prompt": "Would the same limits apply to adults and children?"
+    },
+    "interpretation_limit": "Age restrictions and a ban for everyone have different scopes."
+  },
+  {
+    "id": "S5",
+    "axis": "social",
+    "topic": "state_power",
+    "prompt": "How, if at all, should sentences for breaking the law change where you live?",
+    "follow_up": {
+      "trigger": "The reply focuses on enforcement.",
+      "prompt": "For someone already convicted, how should the penalty compare with what it is today?"
+    },
+    "interpretation_limit": "Wanting more consistent enforcement says little about sentence severity."
+  },
+  {
+    "id": "S6",
+    "axis": "social",
+    "topic": "privacy",
+    "prompt": "Where, if anywhere, should public authorities be allowed to use cameras to monitor people in public spaces?",
+    "follow_up": {
+      "trigger": "The user names a location without specifying limits on monitoring.",
+      "prompt": "What conditions, if any, should apply to filming there?"
+    },
+    "interpretation_limit": "Permission to film leaves facial recognition, retention and sharing open."
+  },
+  {
+    "id": "S7",
+    "axis": "social",
+    "topic": "authority",
+    "prompt": "What should schools teach children about following instructions from people in authority?",
+    "follow_up": {
+      "trigger": "The user mentions respect without addressing disagreement.",
+      "prompt": "What should a student be taught to do when they disagree with an instruction?"
+    },
+    "interpretation_limit": "Courtesy toward teachers does not establish a general duty to obey."
+  },
+  {
+    "id": "S8",
+    "axis": "social",
+    "topic": "state_power",
+    "prompt": "Which major policy decisions, if any, should require the legislature’s approval before a national leader can act?",
+    "follow_up": {
+      "trigger": "The user wants the legislature involved but leaves unclear when its approval is required.",
+      "prompt": "Should the legislature have the power to block a decision before it takes effect? If so, which decisions?"
+    },
+    "interpretation_limit": "Consultation or later review does not establish a requirement for prior approval. Keep emergency exceptions separate from ordinary powers."
+  }
+]

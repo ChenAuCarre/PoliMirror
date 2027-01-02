@@ -1,6 +1,6 @@
 # PoliMirror project architecture
 
-This design describes the planned first release. See the [chatbot architecture](chatbot-architecture.md) for how a reply becomes a follow-up question or a political profile.
+The dialogue manager coordinates question selection, reply interpretation and assessment. The [conversation flow](chatbot-architecture.md#conversation-flow) shows how these steps fit together.
 
 ## High-level architecture
 
@@ -8,6 +8,7 @@ This design describes the planned first release. See the [chatbot architecture](
 flowchart TB
     subgraph FastAPI
         Dialogue["Dialogue manager"] <--> Rank["Question ranker"]
+        Bank[("Question bank")] --> Rank
         Dialogue <--> Score["Scoring engine"]
         Dialogue <--> Inference
     end
@@ -15,7 +16,9 @@ flowchart TB
     Inference <--> Model["DeepSeek Flash"]
 ```
 
-The demo runs as one Python application. It reads the [question bank](question-bank-review.md) from JSON and keeps each conversation in memory until it ends, expires or the server restarts.
+The demo runs as one Python application. It matches the [question bank](../data/question-bank.json) to the [measurement scales](../data/measurement-scales.json) by question ID and keeps each conversation in memory until it ends, expires or the server restarts.
+
+The scoring engine assesses evidence on each axis. The [profile outcome](chatbot-architecture.md#how-the-chatbot-explains-the-result) depends on how much evidence each axis has.
 
 ## Technology stack
 
@@ -33,29 +36,33 @@ The browser sends JSON and uses a session cookie to keep track of the conversati
 
 | Request | What happens |
 | --- | --- |
-| `POST /api/sessions` | Start a session and return the welcome and opening question as separate messages. |
+| `POST /api/sessions` | Have the ranker select an opening question from the bank. Return the welcome and the question as separate messages. |
 | `POST /api/turns` | Accept a reply and return the next message, the final profile or an error if inference fails. |
 | `DELETE /api/sessions/current` | Clear the conversation. |
 
 ## DeepSeek integration
 
-The inference module uses [`deepseek-flash`](https://api-docs.deepseek.com/quick_start/pricing/) with [thinking disabled](https://api-docs.deepseek.com/guides/thinking_mode) and [JSON output](https://api-docs.deepseek.com/guides/json_mode). One request interprets the reply. A second request is needed only for a personalized follow-up.
+The inference module uses [`deepseek-flash`](https://api-docs.deepseek.com/quick_start/pricing/) with [thinking disabled](https://api-docs.deepseek.com/guides/thinking_mode) and [JSON output](https://api-docs.deepseek.com/guides/json_mode). The first request interprets the reply using the relevant exchange, prompt, interpretation limit and scale descriptions.
 
-If either request fails, return an error and preserve the pending turn. The browser displays the error and waits for the user to select **Retry**. Retry only the failed step. If interpretation succeeded, reuse it without scoring the reply again.
+When an answer needs clarification, the ranker checks the stored follow-up’s trigger. If it matches, the dialogue manager uses the stored prompt. Otherwise, it makes a second request for a neutral question about the unresolved point. See the [follow-up flowchart](chatbot-architecture.md#how-the-chatbot-chooses-a-follow-up).
+
+### Measurement format
+
+A follow-up or correction updates the existing [measurement](chatbot-architecture.md#how-the-chatbot-measures-an-answer) for that question.
+
+| Field | Validation |
+| --- | --- |
+| `question_id` | Matches the question being measured. |
+| `position` | An integer on that question’s scale, or `null` if no single position fits. |
+| `evidence` | The user’s supporting words, or `null` if they expressed no stance. |
+| `conditions` | Optional text describing any limits or exceptions the user stated. |
+
+### Error handling and retry
+
+If interpretation or follow-up phrasing fails, preserve the pending turn and show “I couldn’t process your message. Please select **Retry** to try again.”
+
+Wait for the user to select **Retry**, then repeat only the failed request. The user’s reply stays available. If interpretation succeeded, reuse it without scoring the reply again.
+
+### Data handling
 
 Keep `DEEPSEEK_API_KEY` on the server. Before collecting real replies, review DeepSeek’s retention terms and tell users what is sent. Send only relevant context and keep replies and profiles out of logs.
-
-## Demo checks
-
-- Replay the [sample conversation](example-conversation.md). Check that asking about taxes adds no stance, a correction updates the earlier answer and the final answer counts before the chatbot honors the request to finish.
-- Verify that repeated answers add no weight.
-- Simulate interpretation and phrasing failures separately. Verify that the error appears and no substitute question or automatic retry follows. Select **Retry** and check that only the failed step runs again and the reply counts once.
-- Check the marker in all four quadrants. For coordinates from −1 to +1, use `cx = 370 × economic` and `cy = −370 × social` inside the SVG’s centered group.
-
-Test each [profile outcome](chatbot-architecture.md#how-the-chatbot-explains-the-result) with the corresponding evidence and stopping condition.
-
-| Evidence | How the conversation ends | Expected result |
-| --- | --- | --- |
-| Sufficient on both axes | The scoring engine reports enough evidence. | Plot an estimated position without asking another question. |
-| Some on both axes, limited on at least one | The user asks to finish, as in the sample, or no useful questions remain. | Plot a provisional position and explain what remains uncertain. |
-| None on one or both axes | The user asks to finish or no useful questions remain. | Show a partial profile and leave the compass unmarked. |

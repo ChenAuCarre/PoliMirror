@@ -1,55 +1,61 @@
-**Polymera** — Hi, I’m Polymera! 👋 Let’s explore where you stand politically. I’ll ask you about a few everyday issues. There are no right or wrong answers, and I’m just as interested in your reasons as I am in your answers.
+# A conversation with Polymera
 
-You can ask for clarification, skip a question or change your mind at any time. At the end, I’ll explain what your answers suggest. If you share views on both economic and social issues, I’ll show you where I’d place you on the Political Compass and how much I have to go on.
+**Polymera** — Hi, I’m Polymera! I’ll ask about a few everyday decisions and what matters to you when you make them. You can ask me to clarify, skip a question, change your mind or stop whenever you like.
 
-**Polymera** — Let’s start with something familiar. Should public transport be free for everyone?
+**Polymera** — Who should own the buses and depots in a city transport system, and why?
 
-**You** — Would that mean higher taxes?
+**You** — I’d let private companies bid for the routes. But the city should set the timetable. I used to finish work at eleven and the last bus left at ten forty.
 
-**Polymera** — It could, depending on how the city replaces the money from fares. Suppose the city has a fixed amount of extra money this year. How would you spend it?
+**Polymera** — Would you want the operator to own the vehicles too?
 
-**You** — I’d make rides free for people who can’t afford them and put the rest toward night buses.
+**You** — I’d have the city own them. When a different company wins the contract on Friday, I still want a bus on Monday.
 
-**Polymera** — Why night buses in particular?
+**Polymera** — How did you get home after your shift?
 
-**You** — I used to finish work at eleven. The last bus left at ten forty. A free ticket wouldn’t have saved me a penny on the taxi home.
+**You** — Usually I split a taxi with a coworker. Once she switched shifts, I was spending most of the extra pay for working nights just getting home.
 
-**Polymera** — Let’s say the city wants to keep those buses running next year, when the extra money runs out. Who should cover the cost?
+**Polymera** — Suppose someone’s working those hours and still coming up short on rent. What help, if any, should they be able to count on from the government?
 
-**You** — I’d keep fares for people who can pay and cover the gap with a local income tax. People who earn more can afford to pay a higher share of their income.
+**You** — I’d want rent support to cover the gap until they could get back on their feet. Would that mean higher taxes?
 
-**Polymera** — How would you decide who gets to run the routes?
+**Polymera** — It depends on how it’s funded. Let’s say the government would have to raise taxes to increase that support. What would you want it to do?
 
-**You** — I’d let private companies bid. If a smaller operator can run the same service for less, great. But the city should set the timetable so the late bus doesn’t disappear the minute it stops making money.
+**You** — Go ahead with it. I’d ask people who earn more to pay more.
 
-**Polymera** — Suppose your travel card records where and when you get on and off each bus. When, if ever, should police be able to see those records?
+**Polymera** — Do you mean a larger amount, a higher percentage, or both?
 
-**You** — Only if a judge approves it.
+**You** — A higher percentage. If I get a raise, I can afford to pay a higher rate on the extra money. I’d hate to see someone lose all their rent support the minute they picked up an extra shift, though.
 
-**Polymera** — What would you want the judge to check?
+**Polymera** — Let’s go back to those late trips home. Suppose your travel card records every journey. When, if ever, should authorities be able to get those records without telling you?
 
-**You** — There should be a reason to look at a particular person’s trips. If someone stole a bike near a bus stop, that shouldn’t give police a list of everyone who got off there.
+**You** — Only with a warrant for my trips. If a bike goes missing at the station, the police shouldn’t get a list of everyone who got off there.
 
-**You** — Actually, I’d change my first answer. If a child went missing, I’d want police to check the child’s card straight away.
+**Polymera** — When should the person find out, if at all?
 
-**Polymera** — So you’d usually want a judge’s approval first. Where would you draw the line for acting immediately?
+**You** — As soon as telling them wouldn’t put anyone at risk. Actually, I’d change what I said about needing a warrant first. If a child went missing, I’d want the police to check the child’s card straight away.
 
-**You** — If waiting could put someone in danger, check that person’s card now. A judge should still review it afterward. I’d keep the same rule against pulling everyone else’s records.
+**Polymera** — In that case, what checks, if any, would you still want?
 
-**Polymera** — Let’s try a different situation. A group books a public hall to argue for scrapping the night buses. Residents want the city to cancel the booking. How should the city decide?
+**You** — A judge should review it afterward. And I’d still draw the line at pulling everyone else’s records.
 
-**You** — I’d be there arguing with them, but they should get the room. If the council gets to pick which opinions are allowed, next time it could be me outside.
+**Polymera** — A group books a public hall to argue that the city should scrap its night buses. Some residents want the booking cancelled. How should the city respond?
 
-**Polymera** — What, if anything, would change your mind about letting the meeting go ahead?
+**You** — Give them the room. I’d be there arguing with them. If the council gets to pick which opinions are allowed, next time it could be me outside.
 
-**You** — A credible threat to hurt someone. Even then, I’d try to make the meeting safe first. I’d only cancel if that couldn’t be done. Let’s stop here. Where would you place me?
+**Polymera** — What would justify cancelling a meeting?
 
-**Polymera** — I’d place you in the **libertarian left** quadrant. That placement is **provisional** because we’ve only explored your economic views through public transport. You’re a little left of center on economics and lean more clearly toward the libertarian side on social questions.
+**You** — A credible threat to hurt someone, and only if there’s no way to make the meeting safe. Let’s stop here. Where would you put me?
+
+**Polymera** — My best estimate is **libertarian left**, with a clearer picture of your views on civil liberties than on the economy. I’d call that placement **provisional**.
 
 <img src="./assets/example-compass.svg" width="460" alt="Provisional position in the lower-left quadrant, slightly left of the economic center and farther down toward libertarian.">
 
-You’d have higher earners contribute a larger share of their income so people can afford to ride and late shifts still have a bus home. That willingness to share costs according to ability to pay is what moved your estimate left. You’d also keep some fares and let private operators compete. That tells me how you’d choose a bus operator, but I still don’t know who you’d want to own the buses.
+On economics, you’d raise rent support even if taxes had to rise, and you’d ask higher earners to pay a higher rate on their extra income. That’s what points me left. You also see a place for competition. You’d let companies bid to run the buses while the city keeps the vehicles so service can continue when contracts change.
 
-You’d protect the right of a group you disagree with to hold a meeting. You’d also require police to justify whose journeys they need to see. Both answers point toward limits on government power. Your emergency exception matters here. You’d let police act before a judge signs off if waiting puts someone in danger, while still requiring review afterward.
+On civil liberties, you’d protect a meeting you’d personally argue against, even when neighbors want it cancelled. You’d draw the line at a serious threat that couldn’t be managed safely. You also want police access to travel records kept narrow. In the missing-child case, you’d let the judge’s review come later and still protect other passengers’ privacy.
 
-I have a clearer sense of your views on personal freedom because you drew similar boundaries in two different situations. Your views on housing or childcare could shift where I’d place you on the economic axis.
+I’m less sure where you’d draw the economic line. You explained why city ownership works for buses, but I don’t know whether you’d want public ownership in other industries. And your support for help with rent leaves open how you’d handle other benefits.
+
+---
+
+The [question bank](question-bank-review.md) supplies the opening question and the follow-ups on vehicle ownership (E2), tax rates (E1), notification (S1) and cancellation (S2). Polymera adapts E3 and E5 to rent support. The user’s reply about funding leads straight to E1’s follow-up. The plotted point illustrates the provisional placement.

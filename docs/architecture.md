@@ -1,6 +1,6 @@
 # PoliMirror project architecture
 
-This design describes the planned first release. See the [chatbot architecture](chatbot-architecture.md) for how a reply becomes a follow-up question or a political profile.
+The dialogue manager coordinates question selection, reply interpretation and assessment. The [conversation flow](chatbot-architecture.md#conversation-flow) shows how these steps fit together.
 
 ## High-level architecture
 
@@ -18,7 +18,7 @@ flowchart TB
 
 The demo runs as one Python application. It matches the [question bank](../data/question-bank.json) to the [measurement scales](../data/measurement-scales.json) by question ID and keeps each conversation in memory until it ends, expires or the server restarts.
 
-The scoring engine determines when there is enough evidence to place a user on the compass. The threshold remains open.
+The scoring engine assesses evidence on each axis. The [profile outcome](chatbot-architecture.md#how-the-chatbot-explains-the-result) depends on how much evidence each axis has.
 
 ## Technology stack
 

@@ -58,4 +58,4 @@ I’m less sure where you’d draw the economic line. You explained why city own
 
 ---
 
-The [question bank](question-bank-review.md) supplies the opening question and the follow-ups on vehicle ownership (E2), tax rates (E1), notification (S1) and cancellation (S2). Polymera adapts E3 and E5 to rent support. The user’s reply about funding leads straight to E1’s follow-up. The plotted point illustrates the explanation. Scoring and evidence thresholds remain open.
+The [question bank](question-bank-review.md) supplies the opening question and the follow-ups on vehicle ownership (E2), tax rates (E1), notification (S1) and cancellation (S2). Polymera adapts E3 and E5 to rent support. The user’s reply about funding leads straight to E1’s follow-up. The plotted point illustrates the provisional placement.

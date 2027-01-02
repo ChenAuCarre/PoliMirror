@@ -2,7 +2,7 @@
 
 *Discover where you stand.*
 
-PoliMirror is a web chatbot in development. It asks open-ended political questions and uses follow-ups to understand the reasons behind your answers.
+PoliMirror explores political views through open-ended questions and follow-ups about the reasons behind your answers.
 
 ## The Political Compass
 

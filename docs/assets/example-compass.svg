@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="832" height="896" viewBox="-16 -16 832 896" role="img" aria-labelledby="title description">
   <title id="title">Provisional position on the Political Compass</title>
-  <desc id="description">Economic left to right on the horizontal axis. Authoritarian at the top and libertarian at the bottom. A dot marks a position slightly left of center and farther toward libertarian.</desc>
+  <desc id="description">Economic left to right on the horizontal axis. Authoritarian at the top and libertarian at the bottom. A dot marks a position at −0.83 on economics and −0.50 on the social axis.</desc>
   <rect x="-16" y="-16" width="832" height="896" fill="#fff"/>
   <g transform="translate(400 432)">
     <path fill="#f8baba" d="M-370-370H0V0H-370Z"/>
@@ -22,7 +22,7 @@
       <text x="-185" y="175" fill="#226e36">Libertarian<tspan x="-185" dy="36">Left</tspan></text>
       <text x="185" y="175" fill="#746300">Libertarian<tspan x="185" dy="36">Right</tspan></text>
     </g>
-    <text x="-76" y="101" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" text-anchor="end" fill="#111">Provisional</text>
-    <circle cx="-76" cy="133" r="15" fill="#111" stroke="#fff" stroke-width="5"/>
+    <text x="-308" y="125" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" text-anchor="start" fill="#111">Provisional</text>
+    <circle cx="-308.333" cy="185" r="15" fill="#111" stroke="#fff" stroke-width="5"/>
   </g>
 </svg>

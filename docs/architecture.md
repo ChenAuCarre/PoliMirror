@@ -18,7 +18,7 @@ flowchart TB
 
 The demo runs as one Python application. It matches the [question bank](../data/question-bank.json) to the [measurement scales](../data/measurement-scales.json) by question ID and keeps each conversation in memory until it ends, expires or the server restarts.
 
-The scoring engine assesses evidence on each axis. The [profile outcome](chatbot-architecture.md#how-the-chatbot-explains-the-result) depends on how much evidence each axis has.
+The dialogue manager keeps one [scoring engine](scoring.md) per session. It applies the turn’s measurements before checking coverage and selecting the [profile outcome](chatbot-architecture.md#how-the-chatbot-explains-the-result).
 
 ## Technology stack
 
@@ -27,7 +27,7 @@ The scoring engine assesses evidence on each axis. The [profile outcome](chatbot
 | Browser | React, TypeScript, Vite, Tailwind CSS | Display the chat and mark the [compass SVG](../assets/political-compass.svg) |
 | Backend | FastAPI, Pydantic | Handle messages and validate model responses |
 | Inference | DeepSeek Flash | Interpret replies and phrase follow-ups |
-| Testing | pytest | Check dialogue and scoring with fixed model responses |
+| Testing | Python unittest | Check the question bank, measurement scales and scoring engine |
 | Demo | Docker, Uvicorn | Serve the built frontend and backend together |
 
 ## HTTP interface

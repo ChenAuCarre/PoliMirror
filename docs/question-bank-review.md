@@ -17,13 +17,14 @@ The [question bank](../data/question-bank.json) contains eight economic question
 
 ## Reading an entry
 
-The JSON file is a list of questions. Each has six fields.
+The JSON file is a list of questions. Each has seven fields.
 
 | Field | Use |
 | --- | --- |
 | `id` | Track answered and skipped questions across rephrasings. |
 | `axis` | Identify economic and social questions. |
 | `topic` | Find a topic the conversation has yet to cover. |
+| `direction` | Orient the [score](scoring.md) on its axis using +1 or −1. |
 | `prompt` | Ask the opening question for this item. |
 | `follow_up` | Use the stored `prompt` when its `trigger` matches. If a different point needs clarification, [generate a personalized follow-up](chatbot-architecture.md#how-the-chatbot-chooses-a-follow-up). |
 | `interpretation_limit` | Identify what the reply leaves unresolved. |
@@ -43,7 +44,7 @@ Use the [initial reply and follow-ups together](chatbot-architecture.md#how-the-
 
 S8 adapts Q235 to ask which major policy decisions require prior legislative approval. The three positions cover all decisions, selected kinds of decisions, or none. A requirement to consult legislators or report to them afterward leaves prior approval open. The original survey also asks about elections.
 
-Run `python3 -B -m unittest discover -s tests` from the repository root to check the bank and scales offline.
+Run `python3 -B -m unittest discover -s tests` from the repository root to check the bank, scales and scoring engine offline.
 
 ## Survey sources and measurement scales
 

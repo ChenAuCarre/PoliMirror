@@ -38,4 +38,4 @@ An axis has sufficient evidence when each of its [four topics](question-bank-rev
 
 Create one `ScoringEngine` per conversation. Call `update(question_id, position)` for each measurement. A correction replaces the previous position. Pass `None` to withdraw a measurement. An omitted question keeps its previous position. Skips and ambiguous replies need no update. Unknown IDs and invalid positions raise `ValueError`. The dialogue manager retains the supporting words and conditions.
 
-After applying the whole reply, call `assess()`. Pass `finish_requested=True` when the user asks to stop or `questions_remaining=False` when the ranker runs out of useful questions. Each axis reports its coordinate and missing topics. The profile is `None` while the conversation continues, then `estimated`, `provisional` or `partial`.
+After applying all measurements from the turn, call `assess()`. Pass `finish_requested=True` when the user asks to stop or `questions_remaining=False` when the ranker runs out of useful questions. Each axis reports its coordinate and missing topics. The profile is `None` while the conversation continues, then `estimated`, `provisional` or `partial`.

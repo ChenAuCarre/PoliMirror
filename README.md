@@ -28,11 +28,20 @@ Two people might agree that taxes should fund public transport and disagree abou
 ## Documentation
 
 - [How the chatbot works](docs/chatbot-architecture.md)
-- [Project architecture and technology stack](docs/architecture.md)
+- [Architecture overview](docs/architecture.md)
 - [Question bank and survey sources](docs/question-bank-review.md)
 - [Measurement scales](docs/measurement-scales.md)
 - [Scoring and evidence coverage](docs/scoring.md)
 - [Question ranking and follow-ups](docs/question-ranker.md)
 - [Inference service](docs/inference.md)
 - [DeepSeek integration](docs/deepseek.md)
+- [Frontend](docs/frontend.md)
 - [HTTP API](docs/api.md)
+
+## Tests
+
+Run the Python unit tests for the question bank, measurement scales, scoring engine and ranker from the repository root.
+
+```sh
+python3 -B -m unittest discover -s tests
+```

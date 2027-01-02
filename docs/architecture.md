@@ -1,8 +1,6 @@
-# PoliMirror project architecture
+# PoliMirror architecture
 
-The dialogue manager coordinates question selection, reply interpretation and assessment. The [conversation flow](chatbot-architecture.md#conversation-flow) shows how these steps fit together.
-
-## High-level architecture
+PoliMirror has a Vue 3 frontend and a Python backend. The browser displays the conversation and plots the result on the [political compass](../assets/political-compass.svg). The backend manages each session, calls [DeepSeek Flash](deepseek.md) to interpret replies and phrase personalized follow-ups, and calculates the user’s position.
 
 ```mermaid
 flowchart TB
@@ -16,53 +14,29 @@ flowchart TB
     Inference <--> Model["DeepSeek Flash"]
 ```
 
-The demo runs as one Python application. It matches the [question bank](question-bank-review.md) to the [measurement scales](measurement-scales.md) by question ID and keeps each conversation in memory until it ends, expires or the server restarts.
+## How the components work together
 
-The dialogue manager keeps one [scoring engine](scoring.md) and [question ranker](question-ranker.md) per session. It applies the turn’s measurements before checking coverage and selecting the [profile outcome](chatbot-architecture.md#how-the-chatbot-explains-the-result).
+1. **Open a conversation.** The browser starts a session through the [HTTP API](api.md). The dialogue manager creates a [question ranker](question-ranker.md) and a [scoring engine](scoring.md) for that session. The ranker shuffles the IDs in the [question bank](question-bank-review.md) and selects the opening question. The browser displays the welcome message and the question.
+2. **Interpret the reply.** The dialogue manager sends the reply and relevant conversation history to the [inference service](inference.md). Each question ID links a bank entry to its [measurement scale](measurement-scales.md). The service returns the user’s intents, measurements and clarification status.
+3. **Update the assessment.** The dialogue manager applies new answers, corrections and withdrawals to the scoring engine. The engine returns the coordinates, uncovered topics and any [profile outcome](chatbot-architecture.md#how-the-chatbot-explains-the-result).
+4. **Respond.** If the assessment is complete or the user asks to finish, the dialogue manager returns the profile. For help, it resumes the pending question. A skip goes straight to the next question. For answers, the ranker uses topic coverage and clarification status to select a follow-up or a new question. The inference service supplies wording only for personalized follow-ups. If the ranker runs out of questions, the scoring engine produces a profile from the available evidence.
+
+The [conversation flow](chatbot-architecture.md#conversation-flow) shows how answers, help requests, skips and finish requests affect the next turn.
+
+Vue components use the Composition API with `<script setup lang="ts">` for local state such as the draft reply and loading indicator. The browser uses the Fetch API to exchange messages with FastAPI.
+
+## Sessions and deployment
+
+FastAPI serves the [built frontend](https://fastapi.tiangolo.com/tutorial/static-files/) and the API from the same origin. A session cookie identifies the conversation. The backend keeps its history, pending turn, ranker and scoring engine in memory until the session ends, expires or the server restarts.
+
+A single Uvicorn worker runs the application in one Docker container. [Worker processes have separate memory](https://fastapi.tiangolo.com/deployment/concepts/), so every turn in a session needs to reach the same process.
 
 ## Technology stack
 
-| Area | Tools | Purpose |
+| Area | Technologies | Role |
 | --- | --- | --- |
-| Browser | React, TypeScript, Vite, Tailwind CSS | Display the chat and mark the [compass SVG](../assets/political-compass.svg) |
-| Backend | FastAPI, Pydantic | Handle messages and validate model responses |
-| Inference | DeepSeek Flash | Interpret replies and phrase follow-ups |
-| Testing | Python unittest | Check the bank, scales, scoring engine and ranker |
-| Demo | Docker, Uvicorn | Serve the built frontend and backend together |
-
-## HTTP interface
-
-The browser sends JSON and uses a session cookie to keep track of the conversation.
-
-| Request | What happens |
-| --- | --- |
-| `POST /api/sessions` | Shuffle the bank once and select the first question. Return the welcome and the question as separate messages. |
-| `POST /api/turns` | Accept a reply and return the next message, the final profile or an error if inference fails. |
-| `DELETE /api/sessions/current` | Clear the conversation. |
-
-## DeepSeek integration
-
-The [inference service](inference.md) sends all 16 question descriptions with each reply so it can recognize answers across topics. [DeepSeek Flash](https://api-docs.deepseek.com/quick_start/pricing/) supports JSON output and costs less per input and output token than Pro. Disabling thinking avoids generating a separate reasoning trace for each turn.
-
-| [Chat completions](https://api-docs.deepseek.com/api/create-chat-completion) setting | Value |
-| --- | --- |
-| Request | `POST https://api.deepseek.com/chat/completions` |
-| Authorization | Bearer token from `DEEPSEEK_API_KEY` |
-| Model | `deepseek-flash` |
-| [`thinking`](https://api-docs.deepseek.com/guides/thinking_mode) | `{"type":"disabled"}` |
-| [`response_format`](https://api-docs.deepseek.com/guides/json_mode) | `{"type":"json_object"}` |
-| `stream` | `false` |
-
-Send one request per reply. Only a personalized follow-up requires a second request. Each operation has a system prompt that specifies JSON and shows the expected object. Pass the exchange separately as user data. For a personalized follow-up, extract the `question` string from the response.
-
-Use a shared asynchronous HTTP client with a timeout. Accept only complete responses with `finish_reason` set to `stop` and nonblank content. Validate the JSON with Pydantic against the [operation’s contract](inference.md#validation).
-
-### Error handling and retry
-
-If interpretation or follow-up phrasing fails, preserve the pending turn and show “I couldn’t process your message. Please select **Retry** to try again.”
-
-Wait for the user to select **Retry**, then repeat only the failed request. The user’s reply stays available. If interpretation succeeded, reuse it without scoring the reply again.
-
-### Data handling
-
-Keep `DEEPSEEK_API_KEY` on the server. Before collecting real replies, review DeepSeek’s retention terms and tell users what is sent. Send only relevant context and keep replies and profiles out of logs.
+| Frontend | [Vue 3 and TypeScript](https://vuejs.org/guide/typescript/overview.html), [Tailwind CSS](https://tailwindcss.com/docs/installation/using-vite), [Vite](https://vite.dev/guide/) | Build and style the chat and SVG compass |
+| Backend | Python, FastAPI, [Pydantic](https://docs.pydantic.dev/latest/concepts/models/) | Run the conversation, expose HTTP endpoints and validate data |
+| Inference | [HTTPX](https://www.python-httpx.org/async/), [DeepSeek Flash](deepseek.md) | Send asynchronous requests for interpretation and personalized follow-ups |
+| Deployment | [Uvicorn](https://fastapi.tiangolo.com/deployment/server-workers/), [Docker](https://fastapi.tiangolo.com/deployment/docker/) | Run the application server and package it with the frontend |
+| Tests | Python `unittest` | Check the question bank, measurement scales, scoring engine and ranker |

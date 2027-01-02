@@ -34,3 +34,5 @@ Two people might agree that taxes should fund public transport and disagree abou
 - [Scoring and evidence coverage](docs/scoring.md)
 - [Question ranking and follow-ups](docs/question-ranker.md)
 - [Inference service](docs/inference.md)
+- [DeepSeek integration](docs/deepseek.md)
+- [HTTP API](docs/api.md)

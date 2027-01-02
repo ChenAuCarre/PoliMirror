@@ -8,6 +8,7 @@ This design describes the planned first release. See the [chatbot architecture](
 flowchart TB
     subgraph FastAPI
         Dialogue["Dialogue manager"] <--> Rank["Question ranker"]
+        Bank[("Question bank")] --> Rank
         Dialogue <--> Score["Scoring engine"]
         Dialogue <--> Inference
     end
@@ -33,7 +34,7 @@ The browser sends JSON and uses a session cookie to keep track of the conversati
 
 | Request | What happens |
 | --- | --- |
-| `POST /api/sessions` | Start a session and return the welcome and opening question as separate messages. |
+| `POST /api/sessions` | Have the ranker select an opening question from the bank. Return the welcome and the question as separate messages. |
 | `POST /api/turns` | Accept a reply and return the next message, the final profile or an error if inference fails. |
 | `DELETE /api/sessions/current` | Clear the conversation. |
 

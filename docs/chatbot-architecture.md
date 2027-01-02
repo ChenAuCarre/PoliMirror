@@ -1,30 +1,31 @@
 # How the PoliMirror chatbot works
 
-PoliMirror starts with a welcome message, then asks an opening question. Each reply helps the chatbot decide whether to clarify, ask another question or explain the result. See the [project architecture](architecture.md) for the technical setup.
+PoliMirror welcomes the user. The question ranker selects an opening question from the [question bank](question-bank-review.md). Each reply helps the chatbot decide whether to clarify, ask another question or explain the result. See the [project architecture](architecture.md) for the technical setup.
 
 ## Conversation flow
 
 ```mermaid
 flowchart TD
-    Reply["User reply"] --> AI["DeepSeek Flash interprets the reply"]
-    AI --> DM["Dialogue manager"]
-    DM -->|Clarification or uncertainty| Help["Offer help and resume"]
-    DM -->|Answer or correction| Score["Scoring engine updates the assessment"]
-    DM -->|Skip| Rank["Question ranker"]
-    Score -->|More evidence needed| Rank
-    Bank[("Question bank")] --> Rank
-    Rank -->|Question selected| Ask["Ask a stored or personalized question"]
-    DM -->|User asks to finish| Result["Generate political profile"]
-    Score -->|Enough evidence| Result
-    Rank -->|No useful question left| Result
-    Result --> Both{"Evidence on both axes?"}
-    Both -->|Yes| Enough{"Sufficient on both?"}
-    Enough -->|Yes| Plot["Plot estimated position"]
-    Enough -->|No| Provisional["Plot provisional position"]
-    Both -->|No| Partial["Show a partial profile without a marker"]
-    Plot --> Explain["Explain reasoning and uncertainty"]
-    Provisional --> Explain
-    Partial --> Explain
+    Start([Start]) --> Welcome[Welcome the user]
+    Welcome --> Open[Ranker selects an opening question from the bank]
+    Open --> Ask[Ask the question]
+    Ask --> Read[Interpret the reply]
+    Read --> Update[Apply any answers or corrections]
+    Update --> Intent{User intent?}
+    Intent -->|Finish| Profile[Explain the profile]
+    Intent -->|Help or uncertainty| Help[Offer help and resume the same question]
+    Help --> Read
+    Intent -->|Skip| Next
+    Intent -->|Continue| Enough{Enough evidence?}
+    Enough -->|Yes| Profile
+    Enough -->|No| Probe{Clarification needed?}
+    Probe -->|Yes| Follow[Select or generate a follow-up]
+    Follow --> Ask
+    Probe -->|No| Next{Another useful question?}
+    Next -->|Yes| Select[Ranker selects the next question from the bank]
+    Select --> Ask
+    Next -->|No| Profile
+    Profile --> End([End])
 ```
 
 If DeepSeek fails to interpret a reply or phrase a follow-up, the chatbot pauses and shows an error such as “I couldn’t process your message. Please select **Retry** to try again.” The user can [retry the failed step](architecture.md#deepseek-integration) without retyping their reply.
